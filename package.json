@@ -1,8 +1,8 @@
 {
   "name": "flute-rhythm-tests",
-  "version": "2.7.0",
+  "version": "2.8.0",
   "private": true,
   "description": "Offline course notation and browser regression tests",
-  "scripts": {"test": "node tests/audio.cjs && node tests/notation.cjs && node tests/courses.cjs && node tests/sources.cjs"},
+  "scripts": {"test": "node tests/feedback.cjs && node tests/audio.cjs && node tests/notation.cjs && node tests/courses.cjs && node tests/sources.cjs"},
   "devDependencies": {"playwright": "1.62.1"}
 }

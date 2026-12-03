@@ -355,3 +355,20 @@ html,body,#dizi-studio{height:100%;padding:0;margin:0;overflow:hidden}#dizi-stud
 #dizi-studio .score-focus .source-viewport{height:auto;min-height:0;flex:1}
 #dizi-studio .score-focus #dz-source-focus{flex-shrink:0;min-height:36px;margin:0}
 #dizi-studio .score-focus .source-beat{font-size:16px;margin:6px 0;flex-shrink:0}
+
+/* Feedback dialog remains usable above the Android keyboard and in every theme. */
+#dizi-studio .feedback-modal{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;background:#15201899;padding:16px;box-sizing:border-box;overflow:auto}
+#dizi-studio .feedback-modal[hidden],#dizi-studio .network-toast[hidden]{display:none}
+#dizi-studio .feedback-panel{width:min(100%,470px);max-height:100%;overflow-y:auto;box-sizing:border-box;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:0 16px 50px #0003}
+#dizi-studio .feedback-panel h2{font-size:24px;margin:0 0 10px}
+#dizi-studio .feedback-panel label{display:block;font-size:14px;margin:12px 0 8px}
+#dizi-studio .feedback-panel textarea{min-height:110px;resize:vertical;line-height:1.6}
+#dizi-studio #dz-feedback-count{text-align:right;margin:5px 0}
+#dizi-studio .feedback-status{font-size:13px;color:var(--key);line-height:1.6;overflow-wrap:anywhere;margin:8px 0}
+#dizi-studio .feedback-status:empty{display:none}
+#dizi-studio .feedback-actions{position:sticky;bottom:0;display:flex;gap:12px;padding:12px 0 0;background:var(--surface)}
+#dizi-studio .feedback-actions button{flex:1;min-height:46px;border-radius:10px;border:1px solid var(--line);background:var(--wash);color:var(--key);font-family:inherit;font-weight:600;font-size:15px}
+#dizi-studio #dz-feedback-send{background:var(--key);color:var(--onkey);border-color:var(--key)}
+#dizi-studio .feedback-actions button:disabled{opacity:.6}
+#dizi-studio .network-toast{position:fixed;bottom:100px;left:20px;right:20px;z-index:60;padding:12px 16px;border-radius:12px;background:var(--key);color:var(--onkey);text-align:center;font-size:14px}
+@media(max-height:480px){#dizi-studio .feedback-modal{padding:8px;align-items:flex-start}#dizi-studio .feedback-panel{padding:14px}#dizi-studio .feedback-panel textarea{min-height:70px}}

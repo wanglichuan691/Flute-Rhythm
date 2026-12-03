@@ -22,8 +22,15 @@
     <label class="pref-row" for="dz-highlight">谱面高亮<select id="dz-highlight"><option value="note">音符和小节</option><option value="measure">仅当前小节</option><option value="off">关闭高亮</option></select></label>
     <label class="pref-check"><span>自动跟随当前小节<small>关闭后可自由浏览谱面</small></span><input type="checkbox" id="dz-follow" checked></label><label class="pref-row" for="dz-goal">每日练习目标<select id="dz-goal"><option value="5">5 分钟</option><option value="10" selected>10 分钟</option><option value="15">15 分钟</option><option value="20">20 分钟</option><option value="30">30 分钟</option></select></label><div class="score-demo" aria-label="高亮效果预览"><span>谱面预览</span><div><b>1</b><b>2</b><b>3</b><b>5</b></div></div>
   </fieldset>
+  <fieldset class="pref-group"><legend>联网控制</legend>
+    <label class="pref-check"><span>允许联网<small>发送反馈、打开在线课程</small></span><input type="checkbox" id="dz-network" checked></label>
+    <p id="dz-network-status" class="hint" role="status"></p>
+    <p class="hint">关闭后，节拍、笛音、本地乐谱和学习记录仍可使用。此开关只控制本应用；已打开的浏览器或视频平台由其自身管理。</p>
+  </fieldset>
   <fieldset class="pref-group about"><legend>关于笛韵节拍</legend><p>版本 <span id="dz-version"></span>　·　制作者 wlc</p>
-    <details><summary>软件声明与免责说明</summary><h3>软件声明</h3><p>笛韵节拍由 wlc 制作，供竹笛节奏与跟谱练习使用。内置节拍音色、合成笛音与两段练拍伴奏为本应用制作。合成笛音用于音高和时值示范，不是老师的真人演奏；倚音、打音、波音、历音等技巧仍以原课为准。课程原视频由相应作者发布，视频、曲谱及相关作品的权利归各自权利人。wlc 独立制作本应用，与所链接的课程作者及平台无官方合作或授权背书。</p><h3>数据与权限</h3><p>设置、练习进度和导入的乐谱保存在本机。识谱在设备上完成。逐拍振动使用系统振动权限。打开原视频会跳转至相应平台并适用其服务规则。</p><h3>使用与免责</h3><p>图片识谱可能漏读或误判音符、时值和小节，请对照原谱校订。播放与振动可能受设备、蓝牙和系统设置影响。练习前可先调低音量试听。请在有权使用的范围内导入或分享乐谱。本说明不影响用户依法享有的权利。</p></details>
+    <button type="button" class="tap" id="dz-feedback-open">意见反馈</button>
+    <p class="hint" id="dz-feedback-summary" role="status"></p>
+    <details><summary>软件声明与免责说明</summary><h3>软件声明</h3><p>笛韵节拍由 wlc 制作，供竹笛节奏与跟谱练习使用。内置节拍音色、合成笛音与两段练拍伴奏为本应用制作。合成笛音用于音高和时值示范，不是老师的真人演奏；倚音、打音、波音、历音等技巧仍以原课为准。课程原视频由相应作者发布，视频、曲谱及相关作品的权利归各自权利人。wlc 独立制作本应用，与所链接的课程作者及平台无官方合作或授权背书。</p><h3>数据与权限</h3><p>设置、练习进度和导入的乐谱保存在本机。识谱在设备上完成。逐拍振动使用系统振动权限。打开原视频会跳转至相应平台并适用其服务规则。联网开关只控制本应用发起的网络功能，不控制外部应用。仅在你点击发送时，反馈正文、应用版本和 Android API 版本经 HTTPS 提交给 FormSubmit（formsubmit.co），由该第三方转发给开发者。不附带乐谱、学习记录、昵称或设备唯一标识；第三方服务会接触请求的 IP 地址，且受其自身处理与保留规则约束。反馈草稿保存在本机，发送成功后清除；取消会保留草稿。邮件送达还可能受网络、服务可用性和邮件过滤影响。</p><h3>使用与免责</h3><p>图片识谱可能漏读或误判音符、时值和小节，请对照原谱校订。播放与振动可能受设备、蓝牙和系统设置影响。练习前可先调低音量试听。请在有权使用的范围内导入或分享乐谱。本说明不影响用户依法享有的权利。</p></details>
   </fieldset>
 </section>
 
@@ -65,7 +72,21 @@
 
 <div class="transport"><div class="transport-meta"><span id="dz-session-time">本次 00:00</span><span id="dz-session-mode">自由练拍</span></div><label class="prep"><input id="dz-count" type="checkbox" checked>开始前预备一小节</label><button id="dz-play" class="go">▶　开始跟谱</button><div id="dz-notice" role="status"></div></div>
 <nav aria-label="主导航"><button data-nav="free"><i>♩</i>自由练拍</button><button data-nav="score" aria-current="page"><i>♫</i>跟谱练习</button><button data-nav="library"><i>▤</i>我的谱库</button><button data-nav="lessons"><i aria-hidden="true">学</i>新手教学</button></nav>
-</main></div>
+</main>
+<div id="dz-feedback-modal" class="feedback-modal" hidden role="dialog" aria-modal="true" aria-labelledby="dz-feedback-title" aria-describedby="dz-feedback-privacy">
+  <div class="feedback-panel">
+    <h2 id="dz-feedback-title">意见反馈</h2>
+    <p class="hint" id="dz-feedback-privacy">反馈将发送给开发者。内容和应用 / Android 版本将通过 FormSubmit 转发，请勿填写密码等敏感信息。</p>
+    <label for="dz-feedback-text">你的建议或遇到的问题</label>
+    <textarea id="dz-feedback-text" rows="5" maxlength="2000" placeholder="例如：在哪一课、哪个操作遇到了问题？希望增加什么功能？"></textarea>
+    <div id="dz-feedback-count" class="hint">0 / 2000</div>
+    <p id="dz-feedback-status" class="feedback-status" role="status" aria-live="polite"></p>
+    <p id="dz-feedback-busy" class="hint" hidden>关闭此窗口不会撤回正在发送的反馈。</p>
+    <div class="feedback-actions"><button type="button" id="dz-feedback-cancel">取消</button><button type="button" id="dz-feedback-send">发送</button></div>
+  </div>
+</div>
+<div id="dz-network-link-note" class="network-toast" role="status" hidden></div>
+</div>
 
 
-<script src="numbered-reader.js"></script><script src="library.js"></script><script src="profile-store.js"></script><script src="score-editor.js"></script><script src="notation.js"></script><script src="course-scores.js"></script><script src="course-sources.js"></script><script src="flute-audio.js"></script><script src="app.js"></script></body></html>
+<script src="numbered-reader.js"></script><script src="library.js"></script><script src="profile-store.js"></script><script src="score-editor.js"></script><script src="notation.js"></script><script src="course-scores.js"></script><script src="course-sources.js"></script><script src="flute-audio.js"></script><script src="feedback.js"></script><script src="app.js"></script></body></html>

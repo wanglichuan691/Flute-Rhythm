@@ -15,3 +15,5 @@
 可在仓库 issue 中反馈来源或内容问题，并注明课程编号、谱页及依据，便于核对或移除。
 
 2.7 随谱笛音由本项目使用 Web Audio 谐波、滤波气声与轻微颤音生成，未使用第三方竹笛采样、老师录音或课程音轨。音色实现见 `app/src/main/assets/flute-audio.js`。
+
+2.8 用户主动发送反馈时使用 FormSubmit 托管邮件转发服务（https://formsubmit.co/），接口文档为 https://formsubmit.co/ajax-documentation。收件人为制作者指定的反馈邮箱，应用界面不展示邮箱地址。正文、应用版本、Android API 版本通过该服务处理；服务也可接触请求 IP，适用其服务与隐私规则。该功能不代表与服务提供方存在官方合作。邮箱已由所有者完成激活；APK 不包含邮箱密码或授权码。

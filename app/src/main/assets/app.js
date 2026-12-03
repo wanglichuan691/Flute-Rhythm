@@ -402,7 +402,7 @@ el('tap').onclick=()=>{const t=performance.now();if(taps.length&&t-taps[taps.len
   el('tap').textContent=taps.length>1?'继续点按 · '+tempo+' BPM':'再点一下';clearTimeout(tapReset);tapReset=setTimeout(()=>{el('tap').textContent='点按测速';taps=[];},2200);
 };
 window.stopPractice=stop;
-window.practiceBack=()=>{if(drawerOpen){closeDrawer();return true;}if(!el('preferences').hidden){openPreferences(false);return true;}if(running){stop();return true;}if(q('.phone').classList.contains('score-focus')){setFocus(false);return true;}if(page==='source'){el('source-back').click();return true;}if(page==='review'){el('back').click();return true;}if(page==='edit'){navigate('library');return true;}if(page==='score'&&(scoreDay||localOrigin)){el('backscore').click();return true;}if(page==='score'&&score.kind){navigate('library');return true;}if(page==='free'&&!el('backlesson').hidden){el('backlesson').click();return true;}if(page==='lessons'&&!el('catalog').hidden){toggleCatalog(false);return true;}if(page!=='free'){navigate('free');return true;}return false;};
+window.practiceBack=()=>{if(PracticeFeedback.close())return true;if(drawerOpen){closeDrawer();return true;}if(!el('preferences').hidden){openPreferences(false);return true;}if(running){stop();return true;}if(q('.phone').classList.contains('score-focus')){setFocus(false);return true;}if(page==='source'){el('source-back').click();return true;}if(page==='review'){el('back').click();return true;}if(page==='edit'){navigate('library');return true;}if(page==='score'&&(scoreDay||localOrigin)){el('backscore').click();return true;}if(page==='score'&&score.kind){navigate('library');return true;}if(page==='free'&&!el('backlesson').hidden){el('backlesson').click();return true;}if(page==='lessons'&&!el('catalog').hidden){toggleCatalog(false);return true;}if(page!=='free'){navigate('free');return true;}return false;};
 
 window.addEventListener('pagehide',stop);document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();});
 const courseURL = "https://www.bilibili.com/video/BV1J4411e7xz/";
@@ -1765,5 +1765,5 @@ function renderDashboard(){
 el('view-records').onclick=()=>navigate('records');el('resume-lesson').onclick=()=>navigate('lessons');el('resume-score').onclick=()=>{const item=[...libraryItems,...Object.values(CourseScores)].find(i=>i.id===LocalPractice.lastScore());if(item)openLocal(item);};
 chooseCourse(courseId,false);loadScore(originalScore);renderProfile();renderRecords();
 
-bindPreferences();navigate('free');restoreSettings();refreshLibrary();
+bindPreferences();PracticeFeedback.init();navigate('free');restoreSettings();refreshLibrary();
 })();

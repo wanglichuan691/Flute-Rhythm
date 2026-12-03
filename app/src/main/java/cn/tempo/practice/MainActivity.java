@@ -36,6 +36,11 @@ public final class MainActivity extends Activity {
     private static final String HOME = "https://" + HOST + "/index.html";
     private static final int XML = 101, PAPER = 102;
     private final ExecutorService worker = Executors.newSingleThreadExecutor();
+    private final ExecutorService feedbackWorker = Executors.newSingleThreadExecutor();
+    private volatile boolean networkAllowed;
+    private final Object feedbackLock = new Object();
+    private FeedbackSender feedbackSender;
+    private long lastFeedback = -60000;
     private volatile boolean foreground;
     private WebView web;
     private FrameLayout frame;
@@ -50,6 +55,7 @@ public final class MainActivity extends Activity {
 
     @Override public void onCreate(Bundle saved) {
         super.onCreate(saved);
+        networkAllowed = getSharedPreferences("practice", MODE_PRIVATE).getBoolean("networkAllowed", true);
         motor = (android.os.Vibrator)getSystemService(Context.VIBRATOR_SERVICE);
         if (Build.VERSION.SDK_INT >= 33) registerSystemBack();
         audio = (AudioManager)getSystemService(Context.AUDIO_SERVICE);
@@ -78,7 +84,7 @@ public final class MainActivity extends Activity {
         web.setWebViewClient(new WebViewClient(){
             @Override public WebResourceResponse shouldInterceptRequest(WebView view,WebResourceRequest req){
                 Uri u=req.getUrl();String path=u.getPath();
-                if("https".equals(u.getScheme())&&HOST.equals(u.getAuthority())&&path!=null&&(path.matches("/audio/(bamboo|block|drum)-[01]\\.wav") || path.matches("/audio/(spring|evening)-[0-7]\\.wav") || path.matches("/scores/bili-[0-9]{3}-[0-9]{2}\\.jpg") || path.matches("/scores/dy-[0-9]{2}\\.jpg") || path.matches("/(flute-audio\\.js|notation\\.js|course-scores\\.js|course-sources\\.js|index\\.html|app\\.js|library\\.js|numbered-reader\\.js|profile-store\\.js|score-editor\\.js|app\\.css|icon\\.svg|launch_cover\\.jpg)"))){
+                if("https".equals(u.getScheme())&&HOST.equals(u.getAuthority())&&path!=null&&(path.matches("/audio/(bamboo|block|drum)-[01]\\.wav") || path.matches("/audio/(spring|evening)-[0-7]\\.wav") || path.matches("/scores/bili-[0-9]{3}-[0-9]{2}\\.jpg") || path.matches("/scores/dy-[0-9]{2}\\.jpg") || path.matches("/(feedback\\.js|flute-audio\\.js|notation\\.js|course-scores\\.js|course-sources\\.js|index\\.html|app\\.js|library\\.js|numbered-reader\\.js|profile-store\\.js|score-editor\\.js|app\\.css|icon\\.svg|launch_cover\\.jpg)"))){
                     String mime=path.endsWith(".wav")?"audio/wav":path.endsWith(".js")?"application/javascript":path.endsWith(".css")?"text/css":path.endsWith(".svg")?"image/svg+xml":path.endsWith(".jpg")?"image/jpeg":"text/html";
                     try{return new WebResourceResponse(mime,path.endsWith(".wav")?null:"UTF-8",getAssets().open(path.substring(1)));}catch(IOException ignored){}
                 }
@@ -87,6 +93,7 @@ public final class MainActivity extends Activity {
             @Override public boolean shouldOverrideUrlLoading(WebView view,WebResourceRequest req){
                 Uri u=req.getUrl();String host=u.getHost();
                 if(req.isForMainFrame()&&"https".equals(u.getScheme())&&("www.bilibili.com".equals(host)||"www.douyin.com".equals(host))){
+                    if(!networkAllowed){message("联网功能已关闭，请在设置中开启后查看在线课程。");return true;}
                     try {startActivity(new Intent(Intent.ACTION_VIEW,u));}catch(ActivityNotFoundException e){message("未找到可打开课程的浏览器");}
                 }
                 return true;
@@ -101,6 +108,36 @@ public final class MainActivity extends Activity {
         web.loadUrl(HOME);
     }
     public final class PracticeBridge {
+        @JavascriptInterface public boolean networkEnabled(){return networkAllowed;}
+        @JavascriptInterface public void setNetworkEnabled(boolean enabled){
+            networkAllowed=enabled;
+            getSharedPreferences("practice",MODE_PRIVATE).edit().putBoolean("networkAllowed",enabled).apply();
+            if(!enabled)synchronized(feedbackLock){if(feedbackSender!=null)feedbackSender.cancel();}
+        }
+        @JavascriptInterface public void sendFeedback(String id,String text){
+            if(id==null||!id.matches("[A-Za-z0-9-]{8,80}"))return;
+            if(!networkAllowed){feedbackResult(id,"disabled");return;}
+            if(text==null||text.trim().isEmpty()||text.length()>2000){feedbackResult(id,"invalid");return;}
+            android.net.ConnectivityManager manager=(android.net.ConnectivityManager)getSystemService(Context.CONNECTIVITY_SERVICE);
+            android.net.Network network=manager.getActiveNetwork();
+            android.net.NetworkCapabilities caps=network==null?null:manager.getNetworkCapabilities(network);
+            if(caps==null||!caps.hasCapability(android.net.NetworkCapabilities.NET_CAPABILITY_INTERNET)){
+                feedbackResult(id,"offline");return;
+            }
+            final FeedbackSender sender;
+            synchronized(feedbackLock){
+                if(feedbackSender!=null){feedbackResult(id,"busy");return;}
+                long now=android.os.SystemClock.elapsedRealtime();
+                if(now-lastFeedback<60000){feedbackResult(id,"rate_limited");return;}
+                sender=new FeedbackSender();feedbackSender=sender;
+            }
+            final String content=text.trim();final String version=version();
+            feedbackWorker.execute(()->{
+                String result=networkAllowed?sender.send(content,version,Build.VERSION.SDK_INT):"disabled";
+                synchronized(feedbackLock){if("sent".equals(result))lastFeedback=android.os.SystemClock.elapsedRealtime();feedbackSender=null;}
+                feedbackResult(id,result);
+            });
+        }
         @JavascriptInterface public boolean acquire(){
             synchronized(focusLock){if(!foreground)return false;
                 if(!audioHeld) audioHeld=audio.requestAudioFocus(focus)==AudioManager.AUDIOFOCUS_REQUEST_GRANTED;
@@ -140,6 +177,9 @@ public final class MainActivity extends Activity {
             try{startActivityForResult(i,"paper".equals(kind)?PAPER:XML);}catch(ActivityNotFoundException e){message("没有可用的文件选择器");}
         });}
     }
+    private void feedbackResult(String id,String status){runOnUiThread(()->{
+        if(web!=null&&!isDestroyed())web.evaluateJavascript("window.receiveFeedback && window.receiveFeedback("+JSONObject.quote(id)+","+JSONObject.quote(status)+")",null);
+    });}
     private void releaseAudio(){synchronized(focusLock){if(motor!=null)motor.cancel();if(audioHeld){audio.abandonAudioFocusRequest(focus);audioHeld=false;}}
         runOnUiThread(()->getWindow().clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON));}
     private void stopPractice(){runOnUiThread(()->{if(web!=null)web.evaluateJavascript("window.stopPractice && window.stopPractice()",null);releaseAudio();});}
@@ -186,5 +226,5 @@ public final class MainActivity extends Activity {
         android.window.OnBackInvokedDispatcher.PRIORITY_DEFAULT,this::handleSystemBack);}
     @Override public void onBackPressed(){handleSystemBack();}
     private void handleSystemBack(){if(web==null){finish();return;}web.evaluateJavascript("window.practiceBack ? window.practiceBack() : false",v->{if(!"true".equals(v))finish();});}
-    @Override protected void onDestroy(){worker.shutdownNow();releaseAudio();if(web!=null){web.removeJavascriptInterface("PracticeDevice");((android.view.ViewGroup)web.getParent()).removeView(web);web.destroy();web=null;}super.onDestroy();}
+    @Override protected void onDestroy(){synchronized(feedbackLock){if(feedbackSender!=null)feedbackSender.cancel();}feedbackWorker.shutdownNow();worker.shutdownNow();releaseAudio();if(web!=null){web.removeJavascriptInterface("PracticeDevice");((android.view.ViewGroup)web.getParent()).removeView(web);web.destroy();web=null;}super.onDestroy();}
 }
