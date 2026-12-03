@@ -1,0 +1,9 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
+    <!-- Complete mark fits inside the central 66dp adaptive-icon safe area. -->
+    <group android:scaleX="0.3" android:scaleY="0.3" android:translateX="-6.6" android:translateY="-6.3">
+        <path android:fillColor="#28FFFFFF" android:pathData="M295,201 A93,93 0,1 1,109,201 A93,93 0,1 1,295,201 Z"/>
+        <path android:fillColor="#00000000" android:strokeColor="#FFFFFFFF" android:strokeWidth="3" android:strokeLineCap="round" android:strokeLineJoin="round" android:pathData="M100,195 H137 M137,188 V201 M144,183 V206 M150,186 V201 M157,179 V210 M164,167 V215 M170,183 V208 M177,187 V202 M183,191 V199 M184,195 H195 M214,195 H233 M238,184 V205 M244,179 V211 M250,174 V216 M256,183 V209 M263,187 V205 M273,190 V201 M273,195 H304"/>
+        <path android:fillColor="#00000000" android:strokeColor="#FFFFFFFF" android:strokeWidth="3.2" android:strokeLineCap="round" android:strokeLineJoin="round" android:pathData="M144,271 Q149,269 152,262 L253,121 Q255,118 254,115 Q254,112 258,114 Q264,116 269,121 L264,125 L160,274 Q159,278 157,282 Q151,281 145,276 Q142,274 144,271 Z"/>
+        <path android:fillColor="#FFFFFFFF" android:pathData="M214.8,182 A2.2,2.2 0,1 1,219.2,182 A2.2,2.2 0,1 1,214.8,182 Z M203.8,197 A2.2,2.2 0,1 1,208.2,197 A2.2,2.2 0,1 1,203.8,197 Z M196.8,206 A2.2,2.2 0,1 1,201.2,206 A2.2,2.2 0,1 1,196.8,206 Z M189.8,216 A2.2,2.2 0,1 1,194.2,216 A2.2,2.2 0,1 1,189.8,216 Z M179.8,232 A2.2,2.2 0,1 1,184.2,232 A2.2,2.2 0,1 1,179.8,232 Z"/>
+    </group>
+</vector>

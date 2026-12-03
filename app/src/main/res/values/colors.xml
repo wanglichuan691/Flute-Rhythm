@@ -1,1 +1,3 @@
-<resources><color name="icon_green">#214839</color></resources>
+<resources>
+    <color name="icon_background">#F7F4EB</color>
+</resources>
