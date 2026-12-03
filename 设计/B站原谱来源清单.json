@@ -1,0 +1,1337 @@
+[
+  {
+    "course": "bili",
+    "lesson": 3,
+    "title": "手型与指法",
+    "image": "bili-003-01.jpg",
+    "seconds": 689,
+    "crop": [
+      1228,
+      345,
+      1824,
+      820
+    ],
+    "sha256": "224cd2f9ea0c4554270c473c3afa1b1e75c06079d62023820281e4ef468440fa",
+    "noteStatus": "source-image-only"
+  },
+  {
+    "course": "bili",
+    "lesson": 4,
+    "title": "长音及五声音阶",
+    "image": "bili-004-01.jpg",
+    "seconds": 442,
+    "crop": [
+      1171,
+      367,
+      1900,
+      756
+    ],
+    "sha256": "6e327f39d721e31c8feb7f93e4ea2267b5e9466a5d70e8aad318901adebad838",
+    "noteStatus": "source-image-only"
+  },
+  {
+    "course": "bili",
+    "lesson": 5,
+    "title": "五声音阶快速练习",
+    "image": "bili-005-01.jpg",
+    "seconds": 91,
+    "crop": [
+      1113,
+      313,
+      1900,
+      820
+    ],
+    "sha256": "d3fa1943012feb2dc12159ecf7d5e1893e0e2b8d734ef529afed44fdb9c4393b",
+    "noteStatus": "source-image-only"
+  },
+  {
+    "course": "bili",
+    "lesson": 6,
+    "title": "吐音【小星星】",
+    "image": "bili-006-01.jpg",
+    "seconds": 248,
+    "crop": [
+      1075,
+      313,
+      1900,
+      648
+    ],
+    "sha256": "da06b62b13d2343837ec26e87463423fad8d3e2f1f5afbe870bc2e2feda7e164",
+    "noteStatus": "source-image-only"
+  },
+  {
+    "course": "bili",
+    "lesson": 7,
+    "title": "单吐练习",
+    "image": "bili-007-01.jpg",
+    "seconds": 75,
+    "crop": [
+      1209,
+      172,
+      1910,
+      475
+    ],
+    "sha256": "25d219488eef6674df2432c6ef83466e51bc08ab4d6d65dc7251c31435367b17",
+    "noteStatus": "source-image-only"
+  },
+  {
+    "course": "bili",
+    "lesson": 7,
+    "title": "单吐练习",
+    "image": "bili-007-02.jpg",
+    "seconds": 335,
+    "crop": [
+      1248,
+      21,
+      1910,
+      540
+    ],
+    "sha256": "85cf57b460ec97f90c4d5efcdf7e4abc29b3fa3af6aab3f1575fe7d7199d7ef1",
+    "noteStatus": "source-image-only"
+  },
+  {
+    "course": "bili",
+    "lesson": 7,
+    "title": "单吐练习",
+    "image": "bili-007-03.jpg",
+    "seconds": 567,
+    "crop": [
+      1228,
+      237,
+      1910,
+      626
+    ],
+    "sha256": "4edcec2a49b18578e3b40196e03e405d5a954740667c9566a7f450c647fd4261",
+    "noteStatus": "source-image-only"
+  },
+  {
+    "course": "bili",
+    "lesson": 8,
+    "title": "手舌练习",
+    "image": "bili-008-01.jpg",
+    "seconds": 413,
+    "crop": [
+      1209,
+      0,
+      1910,
+      648
+    ],
+    "sha256": "605d609ac049f39e0f71ed6f02d2b4188d18c849d0dc4d690d3c7cc9ea86de4d",
+    "noteStatus": "source-image-only"
+  },
+  {
+    "course": "bili",
+    "lesson": 9,
+    "title": "单吐练习【2】",
+    "image": "bili-009-01.jpg",
+    "seconds": 75,
+    "crop": [
+      1209,
+      108,
+      1900,
+      896
+    ],
+    "sha256": "1f7e0247ba88b5d5fcb49a4eafad9754b65bb2b744ccaa3468a6492b7c216040",
+    "noteStatus": "source-image-only"
+  },
+  {
+    "course": "bili",
+    "lesson": 10,
+    "title": "叠音【老六板】",
+    "image": "bili-010-01.jpg",
+    "seconds": 211,
+    "crop": [
+      1152,
+      172,
+      1900,
+      928
+    ],
+    "sha256": "083aa7a90c0b461d48804efc2fb16f0c7f7a2ea86f7635265a2d76ac6415f405",
+    "noteStatus": "source-image-only"
+  },
+  {
+    "course": "bili",
+    "lesson": 11,
+    "title": "叠音【凤阳花鼓】",
+    "image": "bili-011-01.jpg",
+    "seconds": 103,
+    "crop": [
+      1152,
+      0,
+      1910,
+      1015
+    ],
+    "sha256": "37618c937feaf8efcdb32316aa9822455c5bf441de3d6b15f19c49b69eb5a894",
+    "noteStatus": "source-image-only"
+  },
+  {
+    "course": "bili",
+    "lesson": 12,
+    "title": "叠音【龙虎斗】",
+    "image": "bili-012-01.jpg",
+    "seconds": 55,
+    "crop": [
+      1190,
+      118,
+      1843,
+      972
+    ],
+    "sha256": "ff300ae05f03aa0f7c19268dc028b1c16aaf887c605a012d265cb4e854abf2fe",
+    "noteStatus": "source-image-only"
+  },
+  {
+    "course": "bili",
+    "lesson": 13,
+    "title": "叠音【采茶扑蝶】",
+    "image": "bili-013-01.jpg",
+    "seconds": 221,
+    "crop": [
+      1113,
+      183,
+      1900,
+      907
+    ],
+    "sha256": "9e41aac1938f68081da3fab763d73046e55e43aedca7ca5074b7cf2356de2fbd",
+    "noteStatus": "source-image-only"
+  },
+  {
+    "course": "bili",
+    "lesson": 14,
+    "title": "双吐",
+    "image": "bili-014-01.jpg",
+    "seconds": 233,
+    "crop": [
+      960,
+      118,
+      1900,
+      518
+    ],
+    "sha256": "fec4f6bfb4bcd2f2fff786e87acb6c42b94cf56082f3240e1e14c0bc95ea882f",
+    "noteStatus": "source-image-only"
+  },
+  {
+    "course": "bili",
+    "lesson": 15,
+    "title": "双吐【2】",
+    "image": "bili-015-01.jpg",
+    "seconds": 112,
+    "crop": [
+      1075,
+      129,
+      1900,
+      691
+    ],
+    "sha256": "62247a484699e0b14504d77856e035b2da13dc2aa200aec5896e6e76f2d55b1e",
+    "noteStatus": "source-image-only"
+  },
+  {
+    "course": "bili",
+    "lesson": 16,
+    "title": "双吐【3】",
+    "image": "bili-016-01.jpg",
+    "seconds": 39,
+    "crop": [
+      1036,
+      129,
+      1900,
+      918
+    ],
+    "sha256": "3fc626fdc7fc5132c1d0b163479d723f75e0992b7a0a2ba84988a9c162b62d26",
+    "noteStatus": "source-image-only"
+  },
+  {
+    "course": "bili",
+    "lesson": 17,
+    "title": "双吐【4】",
+    "image": "bili-017-01.jpg",
+    "seconds": 75,
+    "crop": [
+      364,
+      64,
+      1651,
+      1058
+    ],
+    "sha256": "4a0d1c414c27ccdc575afdbfe0115227caee285f8e0f73df1792c46b0c026eed",
+    "noteStatus": "source-image-only"
+  },
+  {
+    "course": "bili",
+    "lesson": 18,
+    "title": "【塔塔尔族舞曲】片段",
+    "image": "bili-018-01.jpg",
+    "seconds": 92,
+    "crop": [
+      883,
+      205,
+      1900,
+      756
+    ],
+    "sha256": "820a8da3d41e0123b9804645bc2099de79b0fde556d4575e85479ffea268118a",
+    "noteStatus": "source-image-only"
+  },
+  {
+    "course": "bili",
+    "lesson": 19,
+    "title": "三吐",
+    "image": "bili-019-01.jpg",
+    "seconds": 161,
+    "crop": [
+      940,
+      172,
+      1900,
+      766
+    ],
+    "sha256": "3b12a74c59f5006ccb15ac485123bb81658a1c4811cd3573ac8fc5d62ff9cc69",
+    "noteStatus": "source-image-only"
+  },
+  {
+    "course": "bili",
+    "lesson": 20,
+    "title": "【牧民新歌】片段",
+    "image": "bili-020-01.jpg",
+    "seconds": 81,
+    "crop": [
+      883,
+      183,
+      1918,
+      723
+    ],
+    "sha256": "90d2c1d9558e63d78c20eb791e11335ffb02cd2c0cc84b2d303a677ced1d0832",
+    "noteStatus": "source-image-only"
+  },
+  {
+    "course": "bili",
+    "lesson": 21,
+    "title": "打音",
+    "image": "bili-021-01.jpg",
+    "seconds": 115,
+    "crop": [
+      921,
+      194,
+      1900,
+      583
+    ],
+    "sha256": "b20b6d33a91576e8500da01aae2a1f60c4445458d94cde4acb621fe2ae26d2f8",
+    "noteStatus": "source-image-only"
+  },
+  {
+    "course": "bili",
+    "lesson": 22,
+    "title": "颤音",
+    "image": "bili-022-01.jpg",
+    "seconds": 230,
+    "crop": [
+      115,
+      216,
+      806,
+      367
+    ],
+    "sha256": "ec175eb564c65da6a7b1de85079f1fed64b980402b32a2b7a5ac99d33a6bdd6f",
+    "noteStatus": "source-image-only"
+  },
+  {
+    "course": "bili",
+    "lesson": 22,
+    "title": "颤音",
+    "image": "bili-022-02.jpg",
+    "seconds": 901,
+    "crop": [
+      268,
+      226,
+      768,
+      367
+    ],
+    "sha256": "ba93c03d038a66a0c047b4021706ec158ef6afda935b0059e1cebc664f27b059",
+    "noteStatus": "source-image-only"
+  },
+  {
+    "course": "bili",
+    "lesson": 23,
+    "title": "颤音【2】",
+    "image": "bili-023-01.jpg",
+    "seconds": 49,
+    "crop": [
+      441,
+      0,
+      1248,
+      1069
+    ],
+    "sha256": "2f225f81461c1e1ef98ee77ccf0fe6dcf4f685ad68c93eb459353046c342036f",
+    "noteStatus": "source-image-only"
+  },
+  {
+    "course": "bili",
+    "lesson": 24,
+    "title": "颤音【3】三度跳进",
+    "image": "bili-024-01.jpg",
+    "seconds": 219,
+    "crop": [
+      940,
+      0,
+      1900,
+      1069
+    ],
+    "sha256": "7a7af18e39d8f1d5e09e817a07aa5d90eed67d324984a5cadaae2865cea55699",
+    "noteStatus": "source-image-only"
+  },
+  {
+    "course": "bili",
+    "lesson": 25,
+    "title": "颤音【4】六度跳进",
+    "image": "bili-025-01.jpg",
+    "seconds": 345,
+    "crop": [
+      921,
+      0,
+      1900,
+      572
+    ],
+    "sha256": "7c2f0e6949a9bd25a738d596e5867ce51b0e116dd13e5ba68d3ac065e641ff20",
+    "noteStatus": "source-image-only"
+  },
+  {
+    "course": "bili",
+    "lesson": 27,
+    "title": "赠音",
+    "image": "bili-027-01.jpg",
+    "seconds": 101,
+    "crop": [
+      902,
+      129,
+      1900,
+      432
+    ],
+    "sha256": "654a95c2f8f8daf783e52c701d13c0cc096ec02a8a7ffb231a3a4470a9382083",
+    "noteStatus": "source-image-only"
+  },
+  {
+    "course": "bili",
+    "lesson": 28,
+    "title": "厉音",
+    "image": "bili-028-01.jpg",
+    "seconds": 118,
+    "crop": [
+      998,
+      75,
+      1900,
+      864
+    ],
+    "sha256": "e5173bb2594a6760a89868fe7d43f76145b925579ac81ff4391a8576a5d3e6c2",
+    "noteStatus": "source-image-only"
+  },
+  {
+    "course": "bili",
+    "lesson": 29,
+    "title": "倚音【七度跳进】",
+    "image": "bili-029-01.jpg",
+    "seconds": 39,
+    "crop": [
+      345,
+      118,
+      1420,
+      842
+    ],
+    "sha256": "40090e0075a1f0677cbd8fff3864982ac028e98405d2dbed8df92a43699507df",
+    "noteStatus": "source-image-only"
+  },
+  {
+    "course": "bili",
+    "lesson": 31,
+    "title": "垛音【2】",
+    "image": "bili-031-01.jpg",
+    "seconds": 205,
+    "crop": [
+      902,
+      0,
+      1900,
+      972
+    ],
+    "sha256": "66affdbf026b249db60c00645504e566d32633add6226e990f06b32af36573e3",
+    "noteStatus": "source-image-only"
+  },
+  {
+    "course": "bili",
+    "lesson": 32,
+    "title": "垛音【3】",
+    "image": "bili-032-01.jpg",
+    "seconds": 43,
+    "crop": [
+      921,
+      64,
+      1900,
+      972
+    ],
+    "sha256": "2e336b85d4a8904fb6ea24aae1487b01b5426714a422be1717a1f7c5f7aeee6d",
+    "noteStatus": "source-image-only"
+  },
+  {
+    "course": "bili",
+    "lesson": 34,
+    "title": "滑音【2】各种音程的滑进",
+    "image": "bili-034-01.jpg",
+    "seconds": 55,
+    "crop": [
+      921,
+      43,
+      1900,
+      842
+    ],
+    "sha256": "f889848cd31290d6eec1e4b013205efbffb341e68faf934693eeff3b4223ea17",
+    "noteStatus": "source-image-only"
+  },
+  {
+    "course": "bili",
+    "lesson": 36,
+    "title": "康定情歌【考级课】",
+    "image": "bili-036-01.jpg",
+    "seconds": 215,
+    "crop": [
+      864,
+      108,
+      1900,
+      475
+    ],
+    "sha256": "4193e46364a5126725d9581240f0626e763d333632f48a5e4c4932ea34b44088",
+    "noteStatus": "source-image-only"
+  },
+  {
+    "course": "bili",
+    "lesson": 37,
+    "title": "嘎达梅林【考级课】",
+    "image": "bili-037-01.jpg",
+    "seconds": 135,
+    "crop": [
+      940,
+      162,
+      1900,
+      626
+    ],
+    "sha256": "0ab28022ad3a899c0ef38c3d09979da0bafe8f39db1acdd688e3a589c0bd1c1d",
+    "noteStatus": "source-image-only"
+  },
+  {
+    "course": "bili",
+    "lesson": 38,
+    "title": "八段锦【考级课】",
+    "image": "bili-038-01.jpg",
+    "seconds": 86,
+    "crop": [
+      940,
+      205,
+      1900,
+      680
+    ],
+    "sha256": "2404eaccc89f963afcee9c26bf64450642ac67ff92aff61942b819ca372974f5",
+    "noteStatus": "source-image-only"
+  },
+  {
+    "course": "bili",
+    "lesson": 39,
+    "title": "浏阳河【考级课】",
+    "image": "bili-039-01.jpg",
+    "seconds": 154,
+    "crop": [
+      960,
+      108,
+      1900,
+      896
+    ],
+    "sha256": "fa0e9415f2d18e1268fd5b8d234978815d6b41b805c056a12f65b4a78e67ab4f",
+    "noteStatus": "source-image-only"
+  },
+  {
+    "course": "bili",
+    "lesson": 40,
+    "title": "笛子教学-吐音与“降7”“还原7”音练习",
+    "image": "bili-040-01.jpg",
+    "seconds": 621,
+    "crop": [
+      921,
+      183,
+      1900,
+      680
+    ],
+    "sha256": "dfd1a29d99791dcc0130e6a75299fd5653f47c4f432bd84524c156fb6717bbed",
+    "noteStatus": "source-image-only"
+  },
+  {
+    "course": "bili",
+    "lesson": 41,
+    "title": "茉莉花【二级考级】",
+    "image": "bili-041-01.jpg",
+    "seconds": 171,
+    "crop": [
+      960,
+      172,
+      1900,
+      712
+    ],
+    "sha256": "d2efbf739f2c2b9b5f156c294e35fc46f3d111ce2be87348db0b37e7855b17d7",
+    "noteStatus": "source-image-only"
+  },
+  {
+    "course": "bili",
+    "lesson": 42,
+    "title": "紫竹调【二级考级】",
+    "image": "bili-042-01.jpg",
+    "seconds": 168,
+    "crop": [
+      864,
+      183,
+      1900,
+      712
+    ],
+    "sha256": "b18d0d9217164ab5a082d625aadb5c5d4411b7241a6c5059f1981cfeb9126bd6",
+    "noteStatus": "source-image-only"
+  },
+  {
+    "course": "bili",
+    "lesson": 43,
+    "title": "苏武牧羊【二级考级】",
+    "image": "bili-043-01.jpg",
+    "seconds": 95,
+    "crop": [
+      960,
+      194,
+      1900,
+      680
+    ],
+    "sha256": "95e23cf8c91d4b3a27ac97de5973bc8ca2d8c7f4bafa8e9939c6591ebf8e4fbc",
+    "noteStatus": "source-image-only"
+  },
+  {
+    "course": "bili",
+    "lesson": 44,
+    "title": "小开门【二级考级】",
+    "image": "bili-044-01.jpg",
+    "seconds": 332,
+    "crop": [
+      940,
+      237,
+      1900,
+      723
+    ],
+    "sha256": "b8ea3450b6f36b861b6c266c41db63e4055780ee34be1c8d290f3bc8577b4051",
+    "noteStatus": "source-image-only"
+  },
+  {
+    "course": "bili",
+    "lesson": 45,
+    "title": "句句双【二级考级】",
+    "image": "bili-045-01.jpg",
+    "seconds": 91,
+    "crop": [
+      960,
+      75,
+      1900,
+      1004
+    ],
+    "sha256": "185039576dd0028fc55cd50036fa9f4077eedcaae2e87297d93c8c5b8e1e2834",
+    "noteStatus": "source-image-only"
+  },
+  {
+    "course": "bili",
+    "lesson": 47,
+    "title": "筒音【2】五声音阶",
+    "image": "bili-047-01.jpg",
+    "seconds": 145,
+    "crop": [
+      979,
+      162,
+      1900,
+      820
+    ],
+    "sha256": "4cb385212ed5af6887ae700794269e57f1a8d63ac2025c6bf9233047d463048e",
+    "noteStatus": "source-image-only"
+  },
+  {
+    "course": "bili",
+    "lesson": 48,
+    "title": "筒音【3】“fa”“升fa”",
+    "image": "bili-048-01.jpg",
+    "seconds": 179,
+    "crop": [
+      979,
+      129,
+      1900,
+      885
+    ],
+    "sha256": "74e5c9b0f064ec0ae4d744124c0cbeea9b116f771ea1443ac0da72a1a4f1358d",
+    "noteStatus": "source-image-only"
+  },
+  {
+    "course": "bili",
+    "lesson": 49,
+    "title": "筒音【4】三吐与双吐",
+    "image": "bili-049-01.jpg",
+    "seconds": 59,
+    "crop": [
+      1017,
+      0,
+      1900,
+      1069
+    ],
+    "sha256": "65b116aadb39fb9fbeb6564c0a4952d9d168c121d5a7df9b6ebbfb865c11cf77",
+    "noteStatus": "source-image-only"
+  },
+  {
+    "course": "bili",
+    "lesson": 50,
+    "title": "筒音【5】吐音与八度",
+    "image": "bili-050-01.jpg",
+    "seconds": 161,
+    "crop": [
+      1036,
+      0,
+      1900,
+      1069
+    ],
+    "sha256": "07ab60425fbcf7cdbdef7d5d375b5ac6f86caf77596196b08435ab4c1f5f989e",
+    "noteStatus": "source-image-only"
+  },
+  {
+    "course": "bili",
+    "lesson": 51,
+    "title": "金蛇狂舞【三级考级】",
+    "image": "bili-051-01.jpg",
+    "seconds": 193,
+    "crop": [
+      1036,
+      0,
+      1900,
+      1058
+    ],
+    "sha256": "dd145086ff11f1dc71e4a5c12169ba63ea9dd1ab0672ed6f21d24fa46f657d7f",
+    "noteStatus": "source-image-only"
+  },
+  {
+    "course": "bili",
+    "lesson": 52,
+    "title": "花好月圆【三级考级】",
+    "image": "bili-052-01.jpg",
+    "seconds": 187,
+    "crop": [
+      1075,
+      0,
+      1862,
+      1069
+    ],
+    "sha256": "99cd3a9e64d6d4f2d62f51a72fb8bbf865783c86bb9214b8350fdaefabbfea84",
+    "noteStatus": "source-image-only"
+  },
+  {
+    "course": "bili",
+    "lesson": 53,
+    "title": "高山青【三级考级】",
+    "image": "bili-053-01.jpg",
+    "seconds": 311,
+    "crop": [
+      1036,
+      0,
+      1900,
+      982
+    ],
+    "sha256": "16b4cd9384661f4b4829ac69077f51c618739a156976105f2690625296ac9c9b",
+    "noteStatus": "source-image-only"
+  },
+  {
+    "course": "bili",
+    "lesson": 54,
+    "title": "一枝梅【三级考级】",
+    "image": "bili-054-01.jpg",
+    "seconds": 408,
+    "crop": [
+      1036,
+      0,
+      1843,
+      1069
+    ],
+    "sha256": "a660ef0e254f5113063718cf819c791d4d550a0b2af2174352cb079aef0404a6",
+    "noteStatus": "source-image-only"
+  },
+  {
+    "course": "bili",
+    "lesson": 55,
+    "title": "卖菜【四级考级】",
+    "image": "bili-055-01.jpg",
+    "seconds": 396,
+    "crop": [
+      1017,
+      64,
+      1900,
+      810
+    ],
+    "sha256": "53bd1bf3c2d946766b1e08e32f5ab17f888c5fa78a4fea49a6fb0a61cc3547c6",
+    "noteStatus": "source-image-only"
+  },
+  {
+    "course": "bili",
+    "lesson": 56,
+    "title": "卖菜—2【四级考级】",
+    "image": "bili-056-01.jpg",
+    "seconds": 443,
+    "crop": [
+      1036,
+      0,
+      1824,
+      1036
+    ],
+    "sha256": "00754e9e982e40f52038faf8d2b81434a8443906fcf316e2bddea81262d72bfe",
+    "noteStatus": "source-image-only"
+  },
+  {
+    "course": "bili",
+    "lesson": 57,
+    "title": "卖菜—3【四级考级】",
+    "image": "bili-057-01.jpg",
+    "seconds": 252,
+    "crop": [
+      1075,
+      0,
+      1785,
+      1069
+    ],
+    "sha256": "97f3769c54c1b911e6fc7c2075ff4557933c0a9e298444d753ef5af1914569be",
+    "noteStatus": "source-image-only"
+  },
+  {
+    "course": "bili",
+    "lesson": 58,
+    "title": "卖菜—4【四级考级】",
+    "image": "bili-058-01.jpg",
+    "seconds": 386,
+    "crop": [
+      1075,
+      0,
+      1804,
+      1069
+    ],
+    "sha256": "696f2b427d225c21849a6c04f03588cc6e238fea3dc7b0bb4a9b0fd3af8db0c0",
+    "noteStatus": "source-image-only"
+  },
+  {
+    "course": "bili",
+    "lesson": 59,
+    "title": "卖菜—5【四级考级】",
+    "image": "bili-059-01.jpg",
+    "seconds": 75,
+    "crop": [
+      960,
+      162,
+      1881,
+      885
+    ],
+    "sha256": "15026b64cd9908420ed03054260ccb4f6b6fc99d558f9a5bb9566b609785bb47",
+    "noteStatus": "source-image-only"
+  },
+  {
+    "course": "bili",
+    "lesson": 60,
+    "title": "欢乐歌【四级考级】",
+    "image": "bili-060-01.jpg",
+    "seconds": 721,
+    "crop": [
+      358,
+      0,
+      608,
+      345
+    ],
+    "sha256": "293b60ab40b1495c4cacddfa00bc2cbe6489a9f9e1213ab0bfa93779449c59fa",
+    "noteStatus": "source-image-only"
+  },
+  {
+    "course": "bili",
+    "lesson": 61,
+    "title": "欢乐歌—2【四级考级】",
+    "image": "bili-061-01.jpg",
+    "seconds": 120,
+    "crop": [
+      1036,
+      0,
+      1862,
+      1069
+    ],
+    "sha256": "848fac61436b5718f6781d8177854bf70e469b3b86e18fa2c1a600cae482ccbc",
+    "noteStatus": "source-image-only"
+  },
+  {
+    "course": "bili",
+    "lesson": 62,
+    "title": "欢乐歌—3【四级考级】",
+    "image": "bili-062-01.jpg",
+    "seconds": 34,
+    "crop": [
+      1113,
+      0,
+      1843,
+      1069
+    ],
+    "sha256": "33a3e7b77ee9dddbdb982060393602e7a73a36e08111fc0da8219a0d871234c4",
+    "noteStatus": "source-image-only"
+  },
+  {
+    "course": "bili",
+    "lesson": 63,
+    "title": "欢乐歌—4【四级考级】",
+    "image": "bili-063-01.jpg",
+    "seconds": 108,
+    "crop": [
+      1036,
+      0,
+      1881,
+      1036
+    ],
+    "sha256": "e105c427f889873b41b644e7fdc4b7a0d2f7f5e60d72553e2d0b0822de8b0aeb",
+    "noteStatus": "source-image-only"
+  },
+  {
+    "course": "bili",
+    "lesson": 65,
+    "title": "赶路【四级考级】",
+    "image": "bili-065-01.jpg",
+    "seconds": 42,
+    "crop": [
+      1036,
+      0,
+      1824,
+      1069
+    ],
+    "sha256": "1688de1a6a206f67caf73436dfd30e68e337841ad5693a8cd3ff2ae4c36f2312",
+    "noteStatus": "source-image-only"
+  },
+  {
+    "course": "bili",
+    "lesson": 66,
+    "title": "赶路—2【四级考级】",
+    "image": "bili-066-01.jpg",
+    "seconds": 196,
+    "crop": [
+      1056,
+      0,
+      1824,
+      1069
+    ],
+    "sha256": "0957cda2439bb097cae6c3bacb84d6d04e25df64305c5f41fc7269723188f338",
+    "noteStatus": "source-image-only"
+  },
+  {
+    "course": "bili",
+    "lesson": 67,
+    "title": "赶路—3【四级考级】",
+    "image": "bili-067-01.jpg",
+    "seconds": 55,
+    "crop": [
+      1036,
+      0,
+      1804,
+      1069
+    ],
+    "sha256": "2d0a11ebc73ac58d5d8066c28e0c9c063df3520592c28170828a6f3db93988dc",
+    "noteStatus": "source-image-only"
+  },
+  {
+    "course": "bili",
+    "lesson": 67,
+    "title": "赶路—3【四级考级】",
+    "image": "bili-067-02.jpg",
+    "seconds": 455,
+    "crop": [
+      979,
+      0,
+      1843,
+      1069
+    ],
+    "sha256": "e0a04e2fd7c3b3531e9c7f9ab615dfec71962b1d124247f16866fd6f554ab0ef",
+    "noteStatus": "source-image-only"
+  },
+  {
+    "course": "bili",
+    "lesson": 68,
+    "title": "赶路—4【四级考级】",
+    "image": "bili-068-01.jpg",
+    "seconds": 55,
+    "crop": [
+      998,
+      0,
+      1824,
+      1069
+    ],
+    "sha256": "806c600522920d25bf9aff83d0f887a783774da2a3691201eab3a6c7b77e6802",
+    "noteStatus": "source-image-only"
+  },
+  {
+    "course": "bili",
+    "lesson": 70,
+    "title": "姑苏行【五级考级】",
+    "image": "bili-070-01.jpg",
+    "seconds": 231,
+    "crop": [
+      1075,
+      0,
+      1862,
+      1069
+    ],
+    "sha256": "276e39757481a7d6292e81845c460296b591c862ceb8c9345ef399be77db130a",
+    "noteStatus": "source-image-only"
+  },
+  {
+    "course": "bili",
+    "lesson": 71,
+    "title": "姑苏行—2【五级考级】",
+    "image": "bili-071-01.jpg",
+    "seconds": 44,
+    "crop": [
+      1075,
+      0,
+      1862,
+      1069
+    ],
+    "sha256": "2a26bd0de1b1c43fb064a3c421657a2deb3574301d6d5052d2a63484b46fd8d9",
+    "noteStatus": "source-image-only"
+  },
+  {
+    "course": "bili",
+    "lesson": 72,
+    "title": "姑苏行—3【五级考级】",
+    "image": "bili-072-01.jpg",
+    "seconds": 431,
+    "crop": [
+      1075,
+      0,
+      1862,
+      1069
+    ],
+    "sha256": "19f430c141ca4b0ebc056c43fc34c7212c09c930ae84b12b28866396547e9a96",
+    "noteStatus": "source-image-only"
+  },
+  {
+    "course": "bili",
+    "lesson": 73,
+    "title": "姑苏行—4【五级考级】",
+    "image": "bili-073-01.jpg",
+    "seconds": 66,
+    "crop": [
+      1056,
+      0,
+      1881,
+      1069
+    ],
+    "sha256": "63a495b8db855f491256b9735e63d81ac241df7fa0badff1a713cd56f52cd159",
+    "noteStatus": "source-image-only"
+  },
+  {
+    "course": "bili",
+    "lesson": 74,
+    "title": "姑苏行—5【五级考级】",
+    "image": "bili-074-01.jpg",
+    "seconds": 175,
+    "crop": [
+      1075,
+      0,
+      1862,
+      1069
+    ],
+    "sha256": "ea2ea236c472ff3f444213955a4db90c9d76e1198ab8e9ae574489944f1c5222",
+    "noteStatus": "source-image-only"
+  },
+  {
+    "course": "bili",
+    "lesson": 76,
+    "title": "扬鞭催马运粮忙【五级考级】",
+    "image": "bili-076-01.jpg",
+    "seconds": 189,
+    "crop": [
+      1094,
+      0,
+      1881,
+      1069
+    ],
+    "sha256": "faaa3afa928dd44937479fd251688b1d5d78b0750a4faa730c66a141c02a9c91",
+    "noteStatus": "source-image-only"
+  },
+  {
+    "course": "bili",
+    "lesson": 77,
+    "title": "扬鞭催马运粮忙—2【五级考级】",
+    "image": "bili-077-01.jpg",
+    "seconds": 329,
+    "crop": [
+      1094,
+      0,
+      1881,
+      1069
+    ],
+    "sha256": "0fe09d1291bf67e1d734f3ec600436f673f3609b020b04e2f4554f055f37bff9",
+    "noteStatus": "source-image-only"
+  },
+  {
+    "course": "bili",
+    "lesson": 78,
+    "title": "扬鞭催马运粮忙—3【五级考级】",
+    "image": "bili-078-01.jpg",
+    "seconds": 251,
+    "crop": [
+      1075,
+      0,
+      1881,
+      1069
+    ],
+    "sha256": "7766144411f843632aad694265d32663643246c3e5f85efbcc8e4d5e9653b798",
+    "noteStatus": "source-image-only"
+  },
+  {
+    "course": "bili",
+    "lesson": 79,
+    "title": "扬鞭催马运粮忙—4【五级考级】",
+    "image": "bili-079-01.jpg",
+    "seconds": 385,
+    "crop": [
+      1056,
+      0,
+      1843,
+      1069
+    ],
+    "sha256": "8cb5d70c300cb2fa48774e144460c3a3385739271e0f93510b6391b98ae7fde8",
+    "noteStatus": "source-image-only"
+  },
+  {
+    "course": "bili",
+    "lesson": 81,
+    "title": "塔塔尔族舞曲【五级考级】",
+    "image": "bili-081-01.jpg",
+    "seconds": 216,
+    "crop": [
+      1056,
+      0,
+      1881,
+      1069
+    ],
+    "sha256": "891dcba0fe8cfc8b655c1d770ee06efcf7891cc7271affd4c8ed17071976b3d3",
+    "noteStatus": "source-image-only"
+  },
+  {
+    "course": "bili",
+    "lesson": 82,
+    "title": "塔塔尔族舞曲—2【五级考级】",
+    "image": "bili-082-01.jpg",
+    "seconds": 75,
+    "crop": [
+      1056,
+      0,
+      1881,
+      1069
+    ],
+    "sha256": "231c99c4ce13b70521f1d6f7ad5d1ea5ee7a1f13dbf632cf1aa4e4b033f5870c",
+    "noteStatus": "source-image-only"
+  },
+  {
+    "course": "bili",
+    "lesson": 83,
+    "title": "塔塔尔族舞曲——3【五级考级】",
+    "image": "bili-083-01.jpg",
+    "seconds": 192,
+    "crop": [
+      1056,
+      0,
+      1881,
+      1069
+    ],
+    "sha256": "9707796e0a6610e92189c0abce6bbfa71137c1349445b2c026a6724151b088a9",
+    "noteStatus": "source-image-only"
+  },
+  {
+    "course": "bili",
+    "lesson": 85,
+    "title": "五梆子【六级考级】",
+    "image": "bili-085-01.jpg",
+    "seconds": 325,
+    "crop": [
+      1075,
+      0,
+      1900,
+      1069
+    ],
+    "sha256": "5462f1ecf10d8a2662ed6dd389815bcd84f004a22a3a779b518c2ba810e92bc7",
+    "noteStatus": "source-image-only"
+  },
+  {
+    "course": "bili",
+    "lesson": 86,
+    "title": "五梆子—2【六级考级】",
+    "image": "bili-086-01.jpg",
+    "seconds": 77,
+    "crop": [
+      1113,
+      0,
+      1881,
+      1058
+    ],
+    "sha256": "c026e123b9321d0a89f8148d9d4466681216f24a9a01f7ab86323f20ddee411b",
+    "noteStatus": "source-image-only"
+  },
+  {
+    "course": "bili",
+    "lesson": 87,
+    "title": "五梆子—3【六级考级】",
+    "image": "bili-087-01.jpg",
+    "seconds": 281,
+    "crop": [
+      1075,
+      0,
+      1900,
+      1069
+    ],
+    "sha256": "93d88a8e2970fe544bf6ea15a95251ca4970b62ba6a2673ae234037a0120916b",
+    "noteStatus": "source-image-only"
+  },
+  {
+    "course": "bili",
+    "lesson": 88,
+    "title": "五梆子—4【六级考级】",
+    "image": "bili-088-01.jpg",
+    "seconds": 89,
+    "crop": [
+      1094,
+      0,
+      1881,
+      1069
+    ],
+    "sha256": "5a05f3b1d977bb98b982f2a2a9013e87bcd2db8f4cfc424ae37d0fd49a6f9a2f",
+    "noteStatus": "source-image-only"
+  },
+  {
+    "course": "bili",
+    "lesson": 90,
+    "title": "喜相逢【六级考级】",
+    "image": "bili-090-01.jpg",
+    "seconds": 703,
+    "crop": [
+      1056,
+      0,
+      1843,
+      1069
+    ],
+    "sha256": "e182d047a526e4f05a91c1763771f057b3b195912f26747bb97a9f436fb50d58",
+    "noteStatus": "source-image-only"
+  },
+  {
+    "course": "bili",
+    "lesson": 91,
+    "title": "喜相逢—2【六级考级】",
+    "image": "bili-091-01.jpg",
+    "seconds": 240,
+    "crop": [
+      1094,
+      0,
+      1881,
+      1047
+    ],
+    "sha256": "171d19611898d9c7d0e6bcf06771e45a61a3dcd95e2491405ad160084408bafd",
+    "noteStatus": "source-image-only"
+  },
+  {
+    "course": "bili",
+    "lesson": 92,
+    "title": "喜相逢—3【六级考级】",
+    "image": "bili-092-01.jpg",
+    "seconds": 75,
+    "crop": [
+      1056,
+      0,
+      1824,
+      1047
+    ],
+    "sha256": "f753fe631a9280ab5708d88610246d283284127632529e956a85fa8b68e5020d",
+    "noteStatus": "source-image-only"
+  },
+  {
+    "course": "bili",
+    "lesson": 93,
+    "title": "喜相逢—4【六级考级】",
+    "image": "bili-093-01.jpg",
+    "seconds": 118,
+    "crop": [
+      1056,
+      0,
+      1881,
+      1058
+    ],
+    "sha256": "8dcc0554139d3944b7896f1a970d9b11cdf68c6fc198bbb43e70f4f7b86a0927",
+    "noteStatus": "source-image-only"
+  },
+  {
+    "course": "bili",
+    "lesson": 95,
+    "title": "行街【六级考级】",
+    "image": "bili-095-01.jpg",
+    "seconds": 454,
+    "crop": [
+      1094,
+      0,
+      1862,
+      1069
+    ],
+    "sha256": "577d650779d3c1dfe2c9b002f2903fb79e425e9f06df54746b9ba2ef87d63172",
+    "noteStatus": "source-image-only"
+  },
+  {
+    "course": "bili",
+    "lesson": 96,
+    "title": "行街—2【六级考级】",
+    "image": "bili-096-01.jpg",
+    "seconds": 276,
+    "crop": [
+      1094,
+      0,
+      1862,
+      1069
+    ],
+    "sha256": "d887cf3b81a462d26ef94c90d7e2c21a6e5cc285833a89daecbe819721059628",
+    "noteStatus": "source-image-only"
+  },
+  {
+    "course": "bili",
+    "lesson": 97,
+    "title": "行街—3【六级考级】",
+    "image": "bili-097-01.jpg",
+    "seconds": 156,
+    "crop": [
+      1056,
+      0,
+      1881,
+      1069
+    ],
+    "sha256": "9833b02f19db61219729e45ea99698ab4adb2130e5901553bc358230a617aef1",
+    "noteStatus": "source-image-only"
+  },
+  {
+    "course": "bili",
+    "lesson": 98,
+    "title": "行街—4【六级考级】",
+    "image": "bili-098-01.jpg",
+    "seconds": 183,
+    "crop": [
+      1075,
+      0,
+      1881,
+      1069
+    ],
+    "sha256": "31d871d2af20faa11ed46430299bddc9e75631e277b768086ff8047b6a8c23f1",
+    "noteStatus": "source-image-only"
+  },
+  {
+    "course": "bili",
+    "lesson": 99,
+    "title": "行街—5【六级考级】",
+    "image": "bili-099-01.jpg",
+    "seconds": 54,
+    "crop": [
+      1036,
+      0,
+      1862,
+      1058
+    ],
+    "sha256": "9308dc6fee6f86fad18a493d27b7a3750b1a71b37733503b8b9b349886ea4292",
+    "noteStatus": "source-image-only"
+  }
+]

@@ -1,0 +1,3454 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark"><title>竹拍 · F 调笛子练习室</title><style>body{margin:0;background:light-dark(#edf0e9,#17211c)}</style></head><body><div id="dizi-studio" class="viz-dotted-background" lang="zh-CN">
+<main class="phone" aria-label="竹拍手机界面">
+<header><b><i class="seal">竹</i>竹拍</b><span class="chip">F 调竹笛</span></header>
+<section data-page="score"><button hidden type="button" id="dz-backscore" class="courseback"></button><div class="kicker">跟谱练习</div><h2>长音与换气</h2><p class="sub">1 = F　·　4/4 拍　·　4 小节</p><p id="dz-scorenote" class="hint" hidden></p>
+<div class="sheet"><div class="line meta"><span>练习简谱</span><span id="dz-pos">从第 1 小节开始</span></div><div id="dz-bars" class="bars"></div><div class="legend" id="dz-legend">0 休止　　— 延长一拍　　下划线 半拍</div></div>
+<div class="line"><label for="dz-speed">练习速度</label><strong><span id="dz-val">72</span> <small>BPM</small></strong></div><input id="dz-speed" type="range" min="30" max="180" value="72">
+<div class="fields"><label>提示音<select id="dz-sound"><option value="beat">只听节拍</option><option value="notes">节拍＋起音提示</option></select></label><label>循环片段<select id="dz-loop"><option value="all">全曲一遍</option><option value="mid">第 2～3 小节</option><option value="end">第 4 小节</option></select></label></div><div id="dz-range" class="fields" hidden><label>从<select id="dz-from"></select></label><label>到<select id="dz-until"></select></label></div></section>
+<section data-page="free" hidden><button type="button" id="dz-backlesson" hidden></button><div class="kicker">自由练拍</div><h2>长音练拍</h2><p class="sub">听到第一拍，开始吹一个长音。</p><div class="sheet"><div class="line meta"><span>每分钟拍数</span><span id="dz-freepos">准备就绪</span></div><div class="large"><span id="dz-freeval">72</span> <small>BPM</small></div><div class="dots" id="dz-dots"></div></div>
+<div class="speed"><button data-step="-1" aria-label="减慢 1 BPM">−</button><input id="dz-freespeed" type="range" min="30" max="180" value="72" aria-label="自由练拍速度"><button data-step="1" aria-label="加快 1 BPM">＋</button></div><div class="fields"><label>拍号<select id="dz-meter"><option>2/4</option><option>3/4</option><option selected>4/4</option></select></label><label>拍内细分<select id="dz-div"><option value="1">每拍一下</option><option value="2">每拍两下</option></select></label></div></section>
+<section data-page="library" hidden><div class="kicker">我的谱库</div><h2>选择练习谱</h2><p class="sub">导入流程预览</p><div class="list"><button data-import="photo"><i>▤</i><span><b>照片或 PDF</b><small>体验简谱校对</small></span><span>›</span></button><button data-import="xml"><i>♫</i><span><b>MusicXML 乐谱</b><small>体验节奏确认</small></span><span>›</span></button></div><div class="meta">可练习的谱</div><div class="list"><button id="dz-open"><i>谱</i><span><b>长音与换气</b><small>原创练习曲 · 4 小节</small></span><span>›</span></button></div></section>
+<section data-page="review" hidden><div class="line meta"><button class="back" id="dz-back">‹ 谱库</button>导入示例</div><h2 id="dz-title">校对节奏</h2><p class="sub" id="dz-desc"></p><div class="sheet"><div class="line meta"><span>示例原谱</span><span>第 2 小节</span></div><div class="proof">3　—　<u>0</u>　2</div></div><label class="reviewlabel">第 3 拍的读谱结果<select id="dz-correction"><option value="0">0 · 休止一拍</option><option value="1">1 · 吹一拍</option></select></label><p class="hint" id="dz-hint"></p><button class="go" id="dz-accept">确认并进入跟谱</button></section>
+<section data-page="lessons" hidden class="lessons">
+  <div class="line"><div class="kicker">新手教学</div><button type="button" id="dz-directory" aria-expanded="false" aria-controls="dz-catalog">课程目录</button></div>
+  <div class="coursepick" role="group" aria-label="选择课程"><button type="button" data-course="bili">B站 · 100 课</button><button type="button" data-course="dy">抖音 · 30 天</button></div>
+  <h2 id="dz-series"></h2><p class="sub" id="dz-author"></p>
+  <div id="dz-catalog" hidden><label>选择章节<select id="dz-chapter"></select></label><div id="dz-entries"></div></div>
+  <article aria-labelledby="dz-lesson-title"><div class="line meta"><span id="dz-lesson-num"></span><span id="dz-done-count"></span></div>
+    <h3 id="dz-lesson-title"></h3><a id="dz-original" target="_blank" rel="noopener noreferrer">看本课原视频 ↗</a>
+    <div class="lessonstep"><h4>看课时留意</h4><p id="dz-watch"></p></div>
+    <div class="lessonstep" id="dz-drillbox"><h4 id="dz-drillheading">竹拍配套练习</h4><p id="dz-drill"></p><small id="dz-excerpt" hidden></small><button type="button" class="go" id="dz-to-drill" hidden></button></div>
+    <div class="lessonstep selfcheck"><h4>练完自查</h4><p id="dz-check"></p><label><input type="checkbox" id="dz-done"> 我已完成本课</label></div>
+  </article>
+  <div class="lessonpaging"><button type="button" id="dz-previous">‹ 上一课</button><button type="button" id="dz-next">下一课 ›</button></div>
+</section>
+
+<div class="transport"><label class="prep"><input id="dz-count" type="checkbox" checked>开始前预备一小节</label><button id="dz-play" class="go">▶　开始跟谱</button><div id="dz-notice" role="status"></div></div>
+<nav aria-label="主导航"><button data-nav="free"><i>♩</i>自由练拍</button><button data-nav="score" aria-current="page"><i>♫</i>跟谱练习</button><button data-nav="library"><i>▤</i>我的谱库</button><button data-nav="lessons"><i aria-hidden="true">学</i>新手教学</button></nav>
+</main></div>
+<style>
+#dizi-studio{--paper:light-dark(#faf8f1,#202a26);--surface:light-dark(#fffdf7,#28342e);--ink:light-dark(#203e32,#eff3e9);--muted:light-dark(#59685e,#bbc7b9);--line:light-dark(#d8dfd1,#516056);--wash:light-dark(#e7efe4,#38473c);--key:light-dark(#245844,#aadab9);--onkey:light-dark(#fffdf5,#183b2c);--rust:light-dark(#994c2b,#ffb48b);font:15px/1.5 'DM Sans','Microsoft YaHei',sans-serif;color:var(--ink);padding:12px 0}
+#dizi-studio *{box-sizing:border-box}
+#dizi-studio [hidden]{display:none!important}
+#dizi-studio .phone{width:min(100%,416px);margin:auto;background:var(--paper);border:1px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:0 7px 25px #17312214}
+#dizi-studio h2,#dizi-studio p{margin:0}
+#dizi-studio header,#dizi-studio .line{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#dizi-studio header{padding:12px 20px;border-bottom:1px solid var(--line)}
+#dizi-studio header b{display:flex;align-items:center;gap:10px;font:700 21px 'STIX Two Text','SimSun',serif;letter-spacing:.1em}
+#dizi-studio i{font-style:normal}
+#dizi-studio .seal{background:var(--key);color:var(--onkey);border-radius:5px;padding:4px;font:18px/1.1 'SimSun',serif}
+#dizi-studio .chip{background:var(--wash);color:var(--key);padding:3px 10px;border-radius:20px;font-size:12px;font-weight:600}
+#dizi-studio section{padding:18px 20px 0}
+#dizi-studio .kicker{font-size:12px;color:var(--key);font-weight:600;letter-spacing:.12em;margin-bottom:3px}
+#dizi-studio h2{font:600 32px/1.4 'STIX Two Text','SimSun',serif;letter-spacing:.025em;color:var(--ink)}
+#dizi-studio .sub,#dizi-studio .hint,#dizi-studio .meta,#dizi-studio .legend,#dizi-studio small{color:var(--muted);font-size:13px}
+#dizi-studio .meta{font-size:12px}
+#dizi-studio .sheet{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:16px 0 12px}
+#dz-pos{color:var(--key)}
+#dizi-studio .bars{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:10px 0 7px}
+#dizi-studio .bar{background:transparent;border:0;border-right:2px solid var(--line);padding:3px 5px 7px;color:var(--ink);min-height:52px;min-width:0;text-align:left}
+#dizi-studio .current{background:var(--wash);border-right-color:var(--key)}
+#dizi-studio .bar small{display:block;font:11px/1.2 'IBM Plex Mono',monospace}
+#dizi-studio .fig{display:flex;justify-content:space-around;align-items:center;font:600 clamp(17px,4vw,24px)/1.4 'STIX Two Text',Georgia,serif}
+#dizi-studio .fig span{padding:0 2px}
+#dizi-studio .half{text-decoration:underline;text-underline-offset:3px}
+#dizi-studio .now{background:var(--key);color:var(--onkey);border-radius:4px}
+#dizi-studio .legend{border-top:1px solid var(--line);padding-top:6px;font-size:11px}
+#dizi-studio strong{font-size:24px;font-variant-numeric:tabular-nums}
+#dizi-studio strong small,#dizi-studio .large small{font:500 12px/1.4 'IBM Plex Mono',monospace}
+#dizi-studio input,#dizi-studio select,#dizi-studio button{font-family:inherit}
+#dizi-studio button,#dizi-studio select{cursor:pointer}
+#dizi-studio :focus-visible{outline:3px solid var(--rust);outline-offset:2px}
+#dizi-studio input[type=range]{width:100%;min-width:0;height:27px;margin:0;accent-color:var(--key)}
+#dizi-studio .fields{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:6px}
+#dizi-studio .fields label,#dizi-studio .reviewlabel{display:grid;gap:3px;font-size:12px;color:var(--muted)}
+#dizi-studio select{width:100%;min-width:0;padding:6px 4px;min-height:42px;background:var(--surface);color:var(--ink);font-size:14px;border:1px solid var(--line);border-radius:8px}
+#dizi-studio .transport{padding:7px 20px 12px}
+#dizi-studio .prep{display:flex;align-items:center;gap:6px;min-height:34px;color:var(--muted);font-size:13px}
+#dizi-studio input[type=checkbox]{width:16px;height:16px;margin:0;accent-color:var(--key)}
+#dizi-studio .go{width:100%;min-height:47px;background:var(--key);color:var(--onkey);font-size:16px;font-weight:600;border:0;border-radius:10px}
+#dz-notice{font-size:12px;color:var(--muted)}
+#dizi-studio nav{display:flex;border-top:1px solid var(--line);padding:4px 10px}
+#dizi-studio nav button{flex:1;display:grid;justify-items:center;align-content:center;min-height:48px;background:transparent;color:var(--muted);border:0;font-size:12px}
+#dizi-studio nav i{font:18px/1.3 Georgia,serif}
+#dizi-studio nav [aria-current=page]{color:var(--key);font-weight:700}
+#dizi-studio nav [aria-current=page] i{background:var(--wash);width:42px;border-radius:11px}
+#dizi-studio .large{font:500 60px/1.3 'DM Sans',Arial,sans-serif}
+#dizi-studio .dots,#dizi-studio .speed{display:flex;align-items:center;gap:7px}
+#dizi-studio .dots span{flex:1;background:var(--wash);color:var(--muted);border-radius:4px;text-align:center}
+#dizi-studio .dots .current{background:var(--key);color:var(--onkey)}
+#dizi-studio .speed button{width:44px;height:44px;flex-shrink:0;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);font-size:18px}
+#dizi-studio .list{margin:16px 0}
+#dizi-studio .list button{width:100%;padding:13px 3px;display:flex;align-items:center;gap:12px;border:0;border-bottom:1px solid var(--line);background:transparent;color:var(--ink);text-align:left;font-size:15px}
+#dizi-studio .list small{display:block;font-size:12px}
+#dizi-studio .list button>span:last-child{margin-left:auto}
+#dizi-studio .list i{background:var(--wash);color:var(--key);border-radius:8px;width:42px;height:44px;display:grid;place-items:center;font:23px Georgia,serif}
+#dizi-studio .back{border:0;background:none;color:var(--key);padding:6px 0}
+#dizi-studio .proof{text-align:center;padding:15px 0 8px;font:32px/1.5 Georgia,serif}
+#dizi-studio .proof u{text-decoration-color:var(--rust);text-underline-offset:5px}
+#dizi-studio .hint{margin:9px 0 14px}
+#dz-accept{margin-bottom:18px}@media(max-width:340px){#dizi-studio section{padding:14px 12px 0}
+#dizi-studio .transport{padding:6px 12px 12px}
+#dizi-studio .sheet{padding:9px}
+#dizi-studio .bars{gap:4px}}
+#dizi-studio .lessons{padding-bottom:15px}#dizi-studio .lessons article{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:15px;margin:15px 0 9px}#dizi-studio .lessons h3{font:600 23px/1.4 'STIX Two Text','SimSun',serif;margin:5px 0 9px;color:var(--ink)}#dizi-studio .lessons h4{font-size:13px;margin:0 0 4px;color:var(--key)}#dizi-studio .lessons p{overflow-wrap:anywhere}#dizi-studio .lessonstep{padding:12px 0 0;margin-top:12px;border-top:1px solid var(--line)}#dizi-studio .lessonstep p{font-size:14px;line-height:1.65}#dizi-studio .lessons a{display:inline-flex;align-items:center;min-height:40px;color:var(--key);text-decoration:underline;text-underline-offset:3px}#dizi-studio .lessonstep label{display:flex;gap:8px;align-items:center;min-height:44px}#dizi-studio .lessonpaging{display:flex;align-items:center;justify-content:space-between}#dizi-studio .lessonpaging button,#dz-directory,#dz-backlesson{font-size:14px;min-height:42px;background:var(--wash);color:var(--key);border:0;border-radius:8px;padding:6px 12px}#dz-directory{min-height:36px}#dizi-studio .lessonpaging button:disabled{opacity:.43}#dz-to-drill{margin-top:10px}#dz-catalog{margin-top:12px}#dz-catalog label{display:block;color:var(--muted);font-size:13px}#dz-entries button{display:block;width:100%;min-height:42px;text-align:left;background:transparent;color:var(--ink);border:0;border-bottom:1px solid var(--line);padding:8px 5px;font-size:14px}#dz-entries button[aria-current=step]{color:var(--key);font-weight:700;background:var(--wash)}#dz-backlesson{margin:0 0 12px;width:100%}
+
+#dizi-studio .coursepick{display:flex;gap:5px;padding:4px;background:var(--wash);border-radius:12px;margin:12px 0 14px}
+#dizi-studio .coursepick button{flex:1;min-height:42px;background:transparent;border:0;color:var(--muted);font-weight:600;font-size:14px;border-radius:9px}
+#dizi-studio .coursepick [aria-pressed=true]{background:var(--key);color:var(--onkey)}
+#dizi-studio .courseback{min-height:38px;background:transparent;color:var(--key);border:0;padding:0;text-align:left;font-size:14px;margin-bottom:8px}
+#dz-excerpt{display:block;margin-top:8px;line-height:1.6;color:var(--rust)}
+#dz-bars.studyscore{max-height:clamp(180px,32vh,330px);overflow-y:auto;scrollbar-width:thin;overscroll-behavior:contain}
+#dz-bars.studyscore .bar{min-height:64px}
+#dz-bars.dense .bar,#dz-bars.annotated .bar{grid-column:1/-1}
+#dizi-studio .note{position:relative;display:inline-block;text-align:center;min-width:.75em;line-height:1.2;margin:10px 0 8px}
+#dizi-studio .note.hioct::before,#dizi-studio .note.looct::after{content:'•';position:absolute;left:50%;transform:translateX(-50%);font-size:.5em;line-height:.7;}
+#dizi-studio .note.hioct::before{top:-.3em}#dizi-studio .note.looct::after{bottom:-.55em}
+#dizi-studio .note.looct.half::after,#dizi-studio .note.looct.quarter::after{bottom:-.85em}
+#dizi-studio .note.quarter{text-decoration:double underline;text-underline-offset:3px}
+#dizi-studio .fig .note[data-mark]::before{content:attr(data-mark);white-space:nowrap;position:absolute;color:var(--rust);font:500 9px/1 sans-serif;top:-10px;left:50%;transform:translateX(-50%)}
+#dizi-studio .fig .note.hioct[data-mark]::before{content:attr(data-mark) ' •';top:-11px}
+#dz-scorenote{margin:6px 0 10px}#dz-range[hidden]{display:none}
+#dizi-studio .phone{display:flex;flex-direction:column;height:min(940px,calc(100dvh - 24px));min-height:320px}
+#dizi-studio .phone>section{flex:1 1 0;min-height:0;overflow-y:auto;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+#dizi-studio .phone>header,#dizi-studio .phone>nav,#dizi-studio .transport{flex-shrink:0}
+#dizi-studio .transport{border-top:1px solid var(--line);background:var(--paper)}
+#dizi-studio .coursepick{margin:6px 0 10px}#dizi-studio .lessons article{margin-top:9px}
+#dz-bars.studyscore{max-height:clamp(116px,22vh,232px)}
+@media(max-width:440px){#dizi-studio{padding:0}#dizi-studio .phone{height:100dvh;border-radius:0;border:0}}
+
+#dizi-studio .bigscore .fig{font-size:27px}
+</style>
+<script>
+(function(){
+const root = document.getElementById('dizi-studio');
+const q = selector => root.querySelector(selector);
+const all = selector => Array.from(root.querySelectorAll(selector));
+const el = name => q('#dz-' + name);
+const originalBars = [[['1',2],['2',2],['3',2],['5',2]],[['3',2],['—',2],['0',2],['2',2]],[['1',1],['2',1],['3',2],['2',2],['1',2]],[['1',2],['—',2],['—',2],['0',2]]];
+const originalScore = {title:'长音与换气', unit:'小节', bars:originalBars.map(bar=>bar.map(([v,d])=>[v,d*2,0,'']))};
+let score=originalScore, bars=score.bars, scoreDay=null, offsets=[];
+let page='score',startBar=0, tempo=72, running=false, timer=0, index=0, nextTime=0, session=0, context, targetBar=0, selectedImport='photo', waitTimers=new Set(), activeNodes=new Set();
+function save(){
+  const modelContent={tempo,sound:el('sound').value};
+  const privateContent={course:courseId,biliProgress:getProgress('bili'),dyProgress:getProgress('dy'),meter:el('meter').value,count:el('count').checked};
+  window.openai?.setWidgetState?.({modelContent,privateContent})?.catch(()=>{});
+}
+function restore(state){
+  if(!state||running)return;
+  const m=state.modelContent||{},p=state.privateContent||{};
+  if(p.biliProgress||p.lessonProgress) readProgress('bili',p.biliProgress||p.lessonProgress);
+  if(p.dyProgress) readProgress('dy',p.dyProgress);
+  chooseCourse(p.course==='dy'?'dy':p.course==='bili'?'bili':courseId,false);
+  if(Number.isFinite(m.tempo))setSpeed(m.tempo);
+  if(['beat','notes'].includes(m.sound))el('sound').value=m.sound;
+  if(['2/4','3/4','4/4'].includes(p.meter))el('meter').value=p.meter;
+  if(typeof p.count==='boolean')el('count').checked=p.count;
+  idle();
+}
+
+function setSpeed(value){tempo=Math.min(180,Math.max(30,Math.round(value)));for(const id of ['val','freeval'])el(id).textContent=tempo;for(const id of ['speed','freespeed'])el(id).value=tempo;}
+function loopBounds(){
+  const last=bars.length-1;
+  switch(el('loop').value){
+    case 'mid':return [1,2];
+    case 'end':return [last,last];
+    case 'custom':return [Number(el('from').value),Number(el('until').value)];
+    default:return [0,last];
+  }
+}
+function describeRow(n){return `第 ${n+1} ${score.unit}`;}
+function loadScore(next,day=null){
+  if(running)stop();
+  score=next;bars=score.bars;scoreDay=day;offsets=[0];startBar=targetBar=0;
+  for(const row of bars)offsets.push(offsets[offsets.length-1]+row.reduce((sum,note)=>sum+note[1],0));
+  const options=[new Option('全谱一遍','all'),new Option('全谱循环','repeat')];
+  if(!day) options.push(new Option('第 2～3 小节','mid'),new Option('第 4 小节','end'));
+  if(bars.length>1)options.push(new Option('自选范围','custom'));
+  el('loop').replaceChildren(...options);el('range').hidden=true;
+  for(const name of ['from','until'])el(name).replaceChildren(...bars.map((_,i)=>new Option(describeRow(i),String(i))));
+  el('until').value=String(bars.length-1);
+  el('backscore').hidden=!day;el('backscore').textContent=day?`‹ 返回抖音第 ${day} 天`:'';
+  q('[data-page="score"] h2').textContent=score.title;
+  q('[data-page="score"] .sub').textContent=day?`牧野笛 · 第 ${day} 天 · ${score.scope}`:'1 = F　·　4/4 拍　·　4 小节';
+  el('scorenote').hidden=!day;el('scorenote').textContent=day?`原片约 ${score.time}　${score.tip}`:'';
+  el('legend').textContent=day?'0 休止　— 延长　下划线 减时　上下点 八度。起音提示按 1=F 练习。':'0 休止　　— 延长一拍　　下划线 半拍';
+  el('bars').classList.toggle('studyscore',!!day);
+  el('bars').classList.toggle('dense',bars.some(b=>b.length>5));
+  el('bars').classList.toggle('annotated',bars.some(b=>b.some(note=>note[3])));
+  el('bars').scrollTop=0;renderBars();idle();
+}
+for(const name of ['from','until'])el(name).onchange=()=>{
+  const a=Number(el('from').value),b=Number(el('until').value);
+  if(a>b)el(name==='from'?'until':'from').value=el(name).value;
+  el('loop').onchange();
+};
+
+function dots(beat){const meter=parseInt(el('meter').value);el('dots').replaceChildren(...Array.from({length:meter},(_,i)=>{const s=document.createElement('span');s.textContent=i+1;if(i===beat)s.className='current';return s;}));}
+function renderBars(){
+  const display=el('bars');display.replaceChildren(...bars.map((bar,b)=>{
+    const btn=document.createElement('button');btn.type='button';btn.className='bar';
+    btn.setAttribute('aria-label','从'+describeRow(b)+'开始');
+    const tag=document.createElement('small');tag.textContent=String(b+1).padStart(2,'0');
+    const fig=document.createElement('span');fig.className='fig';
+    bar.forEach(([v,d,oct,mark])=>{
+      const item=document.createElement('span');item.textContent=v+(d===6||d===3?'·':'');
+      item.classList.add('note');if(d===2||d===3)item.classList.add('half');
+      if(d===1)item.classList.add('quarter');if(oct)item.classList.add(oct>0?'hioct':'looct');
+      if(mark)item.dataset.mark=mark;
+      item.setAttribute('aria-label',(oct>0?'高音':oct<0?'低音':'')+(v==='0'?'休止':v==='—'?'延长':v)+'，'+(d/4)+'拍'+(mark?'，'+mark:''));
+      fig.append(item);
+    });
+    btn.append(tag,fig);btn.onclick=()=>{stop();el('loop').value='all';el('range').hidden=true;startBar=targetBar=b;idle();save();};
+    return btn;
+  }));
+}
+function paintBars(active=-1){
+  const grid=el('bars'),previous=grid.querySelector('.current'),row=grid.children[targetBar];
+  if(!row)return;
+  grid.querySelector('.now')?.classList.remove('now');previous?.classList.remove('current');row.classList.add('current');
+  if(active>=0)row.querySelector('.fig').children[active]?.classList.add('now');
+  if(active>=0&&previous!==row&&scoreDay){
+    const g=grid.getBoundingClientRect(),r=row.getBoundingClientRect();
+    if(r.bottom>g.bottom||r.top<g.top)grid.scrollTop+=r.top-g.top;
+  }
+}
+function idle(){paintBars();dots(-1);el('pos').textContent='从'+describeRow(startBar)+'开始';el('freepos').textContent='准备就绪';el('play').textContent=page==='free'?'▶　开始练拍':'▶　开始跟谱';}
+
+function stop(){session++;running=false;clearInterval(timer);waitTimers.forEach(clearTimeout);waitTimers.clear();for(const oscillator of activeNodes){try{oscillator.stop();}catch{}}activeNodes.clear();targetBar=startBar;idle();}
+function navigate(p){stop();page=p;
+ el('backlesson').hidden=true;
+ q('[data-page="free"] h2').textContent='长音练拍';
+ q('[data-page="free"] .sub').textContent='听到第一拍，开始吹一个长音。';all('[data-page]').forEach(s=>s.hidden=s.dataset.page!==p);all('[data-nav]').forEach(b=>{if(b.dataset.nav===(p==='review'?'library':p))b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');});q('.transport').hidden=!['free','score'].includes(p);el('notice').textContent='';idle();}
+function after(time,callback){const id=setTimeout(()=>{waitTimers.delete(id);callback();},Math.max(0,(time-context.currentTime)*1000));waitTimers.add(id);}
+function tone(time,hz,length,level,type='sine'){const osc=context.createOscillator(),gain=context.createGain();osc.frequency.value=hz;osc.type=type;gain.gain.setValueAtTime(.0001,time);gain.gain.exponentialRampToValueAtTime(level,time+.003);gain.gain.exponentialRampToValueAtTime(.0001,time+length);osc.connect(gain).connect(context.destination);osc.onended=()=>{activeNodes.delete(osc);osc.disconnect();gain.disconnect();};activeNodes.add(osc);osc.start(time);osc.stop(time+length+.003);}
+const intervals=[0,0,2,4,5,7,9,11];
+function beatClick(time,strong){tone(time,strong?1450:920,.032,strong?.28:.18);}
+function scheduleTick(n,time){
+  const isScore=page==='score';
+  const meter=isScore?4:parseInt(el('meter').value);
+  if(n<0){
+    if(n%4===0){const beat=meter+n/4;beatClick(time,beat===0);after(time,()=>{
+      const msg=`预备 · ${beat+1} / ${meter}`;el('pos').textContent=msg;el('freepos').textContent=msg;dots(beat);
+    });}return true;
+  }
+  if(!isScore){
+    const beat=Math.floor(n/4)%meter;
+    if(n%4===0){beatClick(time,beat===0);after(time,()=>{dots(beat);el('freepos').textContent=`第 ${beat+1} 拍`;});}
+    else if(n%4===2&&el('div').value==='2')tone(time,660,.024,.10);
+    return true;
+  }
+  const [a,b]=loopBounds();
+  if(n>=offsets[b+1]){
+    if(el('loop').value==='all'){
+      clearInterval(timer);after(time,()=>{stop();el('notice').textContent='本遍练习结束';});return false;
+    }
+    index=offsets[a];n=index;
+  }
+  const row=offsets.findIndex((end,i)=>i>0&&n<end)-1,local=n-offsets[row],beat=Math.floor(local/4);
+  const weakPickup=scoreDay===29&&row===0;
+  if(local%4===0)beatClick(time,beat===0&&!weakPickup);
+  let onset=0;const active=bars[row].findIndex(([,d])=>{if(local<onset+d)return true;onset+=d;return false;});
+  if(local===onset){
+    const [v,,oct]=bars[row][active];
+    if(el('sound').value==='notes'&&v!=='0'&&v!=='—')tone(time,349.228*2**(oct+intervals[Number(v)]/12),.10,.20,'triangle');
+  }
+  if(local%4===0||local===onset)after(time,()=>{targetBar=row;paintBars(active);el('pos').textContent=`${describeRow(row)} · 第 ${beat+1} 拍`;});
+  return true;
+}
+async function play(){
+  if(running){stop();return;}running=true;const id=++session;el('play').textContent='■　停止';el('notice').textContent='';
+  try{
+    if(!context)context=new(window.AudioContext||window.webkitAudioContext)();await context.resume();if(id!==session)return;
+    const meter=page==='free'?parseInt(el('meter').value):4,first=page==='score'?offsets[startBar]:0;
+    index=el('count').checked?-meter*4:first;let counting=index<0;nextTime=context.currentTime+.04;
+    const pump=()=>{while(running&&nextTime<context.currentTime+.13){
+      if(counting&&index===0){index=first;counting=false;}
+      if(!scheduleTick(index,nextTime))return;index++;nextTime+=15/tempo;
+    }};
+    timer=setInterval(pump,22);pump();
+  }catch{stop();el('notice').textContent='当前窗口无法播放声音，请用浏览器打开设计稿试听。';}
+}
+
+all('[data-nav]').forEach(b=>b.onclick=()=>navigate(b.dataset.nav));el('open').onclick=()=>{loadScore(originalScore);navigate('score');};el('back').onclick=()=>navigate('library');el('play').onclick=play;
+for(const id of ['speed','freespeed']){el(id).oninput=e=>setSpeed(+e.target.value);el(id).onchange=save;}all('[data-step]').forEach(b=>b.onclick=()=>{setSpeed(tempo+Number(b.dataset.step));save();});
+el('loop').onchange=()=>{stop();el('range').hidden=el('loop').value!=='custom';startBar=targetBar=loopBounds()[0];idle();save();};el('meter').onchange=()=>{stop();save();};el('sound').onchange=save;el('count').onchange=save;
+all('[data-import]').forEach(b=>b.onclick=()=>{selectedImport=b.dataset.import;const photo=selectedImport==='photo';navigate('review');el('title').textContent=photo?'校对节奏':'确认练习谱';el('desc').textContent=photo?'照片示例 · 有 1 处待核对':'MusicXML 示例 · 4/4 拍 · 72 BPM';el('correction').value=photo?'1':'0';el('hint').textContent=photo?'对照原谱标出的 0，把这一拍改为休止。':'确认休止与长音之后，从第 2 小节试听。';});
+el('accept').onclick=()=>{loadScore(originalScore);originalScore.bars[1][2][0]=el('correction').value;el('loop').value='all';startBar=targetBar=1;navigate('score');el('notice').textContent='已应用校对，可从第 2 小节试听';};
+window.addEventListener('pagehide',stop);document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();});window.addEventListener('openai:set_globals',e=>restore(e.detail?.globals?.widgetState));
+const designOptions={large:false};if(globalThis.Tweak){const t=new Tweak({container:q('.phone'),onChange:()=>q('.phone').classList.toggle('bigscore',designOptions.large)});t.addToggle(designOptions,'large',{label:'放大谱字'});}
+const courseURL = "https://www.bilibili.com/video/BV1J4411e7xz/";
+const lessons = [
+  {
+    "id": 1,
+    "title": "笛子的历史",
+    "duration": "4:40",
+    "watch": "听老师讲竹笛的历史，记住一个让你印象深的例子。",
+    "drill": "看完合上视频，用一句话把这个例子讲给别人听。",
+    "check": "我能说出今天记住的一个例子。",
+    "tempo": 0,
+    "subdiv": 1
+  },
+  {
+    "id": 2,
+    "title": "【笛子的挑选与保养】【笛膜的挑选黏贴】【演奏的坐姿站姿】",
+    "duration": "20:16",
+    "watch": "先看贴膜与持笛的示范，留意老师在演奏前检查了什么。",
+    "drill": "拿起自己的 F 调笛，指认吹孔、膜孔和指孔，分别模仿一次坐姿和站姿。",
+    "check": "我能找到三个位置，并自然持笛。",
+    "tempo": 0,
+    "subdiv": 1
+  },
+  {
+    "id": 3,
+    "title": "手型与指法",
+    "duration": "16:58",
+    "watch": "暂停在手部画面，观察左右手怎样放置，指腹怎样盖住指孔。",
+    "drill": "先不吹，照画面摆好手型，再慢慢做一次相邻指法的转换。",
+    "check": "我能换指后回到原位，手腕保持放松。",
+    "tempo": 0,
+    "subdiv": 1
+  },
+  {
+    "id": 4,
+    "title": "长音及五声音阶",
+    "duration": "13:15",
+    "watch": "听一个长音从开始到结束，再听五声音阶相邻两音怎样衔接。",
+    "drill": "从 60 BPM 开始。预备四拍，选一个容易吹响的音吹四拍、休四拍。做三轮，再从视频的音阶中选两个音，每音两拍。",
+    "check": "三轮里，我能在第一拍起音、第四拍结束，休止时仍数着拍。",
+    "tempo": 60,
+    "subdiv": 1
+  },
+  {
+    "id": 5,
+    "title": "五声音阶快速练习",
+    "duration": "9:47",
+    "watch": "看清五声音阶中相邻两个音换指的位置。",
+    "drill": "取三个相邻音。先一拍一音上行、下行，再在相同速度试一拍两音。",
+    "check": "提到一拍两音时，我仍能回到下一小节的第一拍。",
+    "tempo": 60,
+    "subdiv": 1
+  },
+  {
+    "id": 6,
+    "title": "吐音【小星星】",
+    "duration": "9:10",
+    "watch": "用《小星星》的开头听一听，每个短音是怎样开始的。",
+    "drill": "从示范里选两个相邻音。先拍手唱出节奏，再以同一速度吐奏这两个音。",
+    "check": "我能听见两个清楚的音头，不会为了换音抢拍。",
+    "tempo": 60,
+    "subdiv": 1
+  },
+  {
+    "id": 7,
+    "title": "单吐练习",
+    "duration": "22:08",
+    "watch": "先听单吐发出的音头，再听它与后一个音之间的距离。",
+    "drill": "用一个音，一拍一吐连做四拍，休四拍后重复。",
+    "check": "四次吐音的间隔相等，最后一下也落在拍点上。",
+    "tempo": 60,
+    "subdiv": 1
+  },
+  {
+    "id": 8,
+    "title": "手舌练习",
+    "duration": "12:25",
+    "watch": "观察换指与吐音在哪个瞬间相遇。",
+    "drill": "取示范中的两个音，先只换指，再加入单吐，每拍换一次。",
+    "check": "换指与音头听起来是同一个动作。",
+    "tempo": 54,
+    "subdiv": 1
+  },
+  {
+    "id": 9,
+    "title": "单吐练习【2】",
+    "duration": "14:09",
+    "watch": "从这集选出最容易忽快忽慢的一组单吐。",
+    "drill": "先一拍一次，再开半拍细分，用同一个音练一拍两次。",
+    "check": "连续两小节都能听清每拍有两次吐音。",
+    "tempo": 60,
+    "subdiv": 2
+  },
+  {
+    "id": 10,
+    "title": "叠音【老六板】",
+    "duration": "10:47",
+    "watch": "在《老六板》的示范里听一个叠音和它装饰的主音。",
+    "drill": "截取包含这个叠音的一拍。先只吹主音，再把叠音加回去。",
+    "check": "加上叠音后，下一拍仍在原来的位置。",
+    "tempo": 56,
+    "subdiv": 1
+  },
+  {
+    "id": 11,
+    "title": "叠音【凤阳花鼓】",
+    "duration": "9:33",
+    "watch": "在《凤阳花鼓》中找一个带叠音的短句，听清句尾。",
+    "drill": "先吹句尾的两个主音，再把装饰放回去，跟拍重复两遍。",
+    "check": "带叠音的一遍与简化的一遍同时收尾。",
+    "tempo": 58,
+    "subdiv": 1
+  },
+  {
+    "id": 12,
+    "title": "叠音【龙虎斗】",
+    "duration": "13:53",
+    "watch": "听《龙虎斗》片段里的叠音落在哪个主音附近。",
+    "drill": "在纸谱上圈出这个主音，慢速练它与前后各一个音。",
+    "check": "当节拍器继续响时，我能接上下一个音。",
+    "tempo": 56,
+    "subdiv": 1
+  },
+  {
+    "id": 13,
+    "title": "叠音【采茶扑蝶】",
+    "duration": "12:21",
+    "watch": "在《采茶扑蝶》中挑一个最想学的叠音。",
+    "drill": "把这一小句拆成两半，分别吹顺后，再用同一速度把两半接起来。",
+    "check": "前半句加装饰时，后半句仍能按时进入。",
+    "tempo": 58,
+    "subdiv": 1
+  },
+  {
+    "id": 14,
+    "title": "双吐",
+    "duration": "8:33",
+    "watch": "听双吐的两个音头，先辨它们的间距。",
+    "drill": "用一个音慢练两下为一组，第一下对准基本拍，第二下对准半拍。",
+    "check": "一组里的第二下也清楚，下一组没有提早。",
+    "tempo": 52,
+    "subdiv": 2
+  },
+  {
+    "id": 15,
+    "title": "双吐【2】",
+    "duration": "6:04",
+    "watch": "留意双吐一组结束后如何接下一组。",
+    "drill": "同音吹两组双吐，停一拍，再吹两组。",
+    "check": "停顿后的第一下能回到拍点。",
+    "tempo": 54,
+    "subdiv": 2
+  },
+  {
+    "id": 16,
+    "title": "双吐【3】",
+    "duration": "7:09",
+    "watch": "观察双吐时手指改变的位置。",
+    "drill": "从视频选两个熟悉的音，每组两下，第二组再换音。",
+    "check": "换音之后的一组与前一组等长。",
+    "tempo": 54,
+    "subdiv": 2
+  },
+  {
+    "id": 17,
+    "title": "双吐【4】",
+    "duration": "6:21",
+    "watch": "挑出本集一段能连续跟上的双吐。",
+    "drill": "以慢速连续吹四组，休一小节，第二遍关掉半拍细分自查。",
+    "check": "只听基本拍时，各组仍均匀。",
+    "tempo": 56,
+    "subdiv": 2
+  },
+  {
+    "id": 18,
+    "title": "【塔塔尔族舞曲】片段",
+    "duration": "11:14",
+    "watch": "听《塔塔尔族舞曲》片段的脉搏，再留意快速音群的位置。",
+    "drill": "选一句，先拍基本拍，再慢唱节奏，最后按相同脉搏吹。",
+    "check": "快速音群结束时，我仍能指出下一拍。",
+    "tempo": 58,
+    "subdiv": 1
+  },
+  {
+    "id": 19,
+    "title": "三吐",
+    "duration": "9:35",
+    "watch": "听三吐的三个音头怎样组成一组。",
+    "drill": "在两次基本拍之间均匀分出三下，先念节奏，再用同一音吐奏。",
+    "check": "三个音头均匀，下一组从下一拍开始。",
+    "tempo": 50,
+    "subdiv": 1
+  },
+  {
+    "id": 20,
+    "title": "【牧民新歌】片段",
+    "duration": "5:18",
+    "watch": "听《牧民新歌》片段中的换气和重新进入。",
+    "drill": "选换气前后的一小句，先标出重进点，留着基本拍做两遍。",
+    "check": "换气后的第一个音落在预期位置。",
+    "tempo": 56,
+    "subdiv": 1
+  },
+  {
+    "id": 21,
+    "title": "打音",
+    "duration": "7:01",
+    "watch": "区分打音与它所装饰的主音。",
+    "drill": "先吹主音，再用示范中的动作加一次打音，两遍都对同一个拍点。",
+    "check": "打音之后主音的时值没有被拖长。",
+    "tempo": 54,
+    "subdiv": 1
+  },
+  {
+    "id": 22,
+    "title": "颤音",
+    "duration": "21:11",
+    "watch": "观察颤音时交替的是哪两个指法。",
+    "drill": "一个拍子里先只做一次往返，手指动作稳定后再增加次数。",
+    "check": "一小节结束时我能整齐地回到主音。",
+    "tempo": 52,
+    "subdiv": 1
+  },
+  {
+    "id": 23,
+    "title": "颤音【2】",
+    "duration": "12:54",
+    "watch": "听上一集的颤音在这一集怎样接长。",
+    "drill": "用两个拍子吹颤音，再用两个拍子稳定地收在主音。",
+    "check": "两遍都能在第三拍回到主音。",
+    "tempo": 54,
+    "subdiv": 1
+  },
+  {
+    "id": 24,
+    "title": "颤音【3】三度跳进",
+    "duration": "11:39",
+    "watch": "看颤音怎样接入三度跳进。",
+    "drill": "先慢吹跳进的两个主音，再把颤音放回短句。",
+    "check": "跳进后的音准时进入。",
+    "tempo": 52,
+    "subdiv": 1
+  },
+  {
+    "id": 25,
+    "title": "颤音【4】六度跳进",
+    "duration": "7:38",
+    "watch": "在六度跳进前后找出两个落点。",
+    "drill": "先单独连好这两个音，再加入示范中的颤音。",
+    "check": "加入颤音后，较远的换指仍与节拍对齐。",
+    "tempo": 50,
+    "subdiv": 1
+  },
+  {
+    "id": 26,
+    "title": "气震音",
+    "duration": "6:19",
+    "watch": "听气震音的起点、起伏和收束。",
+    "drill": "选舒适音，先吹两拍平直长音，再按照示范在另两拍中加入起伏。",
+    "check": "我能在约定的拍点开始和结束变化。",
+    "tempo": 52,
+    "subdiv": 1
+  },
+  {
+    "id": 27,
+    "title": "赠音",
+    "duration": "6:32",
+    "watch": "找出赠音出现在哪个音的收尾。",
+    "drill": "先吹句尾主音，再仿示范处理尾部，监听后面一拍。",
+    "check": "加入赠音后，整句仍在原来的位置结束。",
+    "tempo": 54,
+    "subdiv": 1
+  },
+  {
+    "id": 28,
+    "title": "厉音",
+    "duration": "8:43",
+    "watch": "对照厉音示范，听起始音到目标音的变化。",
+    "drill": "先单独吹响目标音，再慢速模仿进入动作，回听两遍。",
+    "check": "两次目标音都落在选定的拍点上。",
+    "tempo": 52,
+    "subdiv": 1
+  },
+  {
+    "id": 29,
+    "title": "倚音【七度跳进】",
+    "duration": "7:09",
+    "watch": "找出这一课七度跳进前的倚音。",
+    "drill": "先连起跳进的两个骨干音，随后加入倚音。",
+    "check": "加上倚音后，后面的骨干音仍能准时进入。",
+    "tempo": 50,
+    "subdiv": 1
+  },
+  {
+    "id": 30,
+    "title": "垛音",
+    "duration": "9:32",
+    "watch": "从垛音示范中选出最短、最容易模仿的一组。",
+    "drill": "每小节试一次，吹完留出剩余拍子听自己的收束。",
+    "check": "我能听清每一组何时开始、何时结束。",
+    "tempo": 52,
+    "subdiv": 1
+  },
+  {
+    "id": 31,
+    "title": "垛音【2】",
+    "duration": "13:24",
+    "watch": "听连续两组垛音之间的间隔。",
+    "drill": "先拍手模拟两组的起点，再持笛吹，两次起点都跟拍。",
+    "check": "第二组没有挤到第一组里。",
+    "tempo": 54,
+    "subdiv": 1
+  },
+  {
+    "id": 32,
+    "title": "垛音【3】",
+    "duration": "8:06",
+    "watch": "听本集垛音后面接的是哪个音。",
+    "drill": "把装饰和随后的一个主音作为一个短句，慢速重复两遍。",
+    "check": "垛音后我能继续往下吹。",
+    "tempo": 54,
+    "subdiv": 1
+  },
+  {
+    "id": 33,
+    "title": "滑音",
+    "duration": "11:42",
+    "watch": "看滑音开始时与结束时各用哪个指法。",
+    "drill": "固定起点和终点，先分开吹两音，再依示范把两音滑接。",
+    "check": "我能在约好的拍子到达终点。",
+    "tempo": 50,
+    "subdiv": 1
+  },
+  {
+    "id": 34,
+    "title": "滑音【2】各种音程的滑进",
+    "duration": "10:02",
+    "watch": "对照不同音程的滑进，选出一个自己最不稳定的。",
+    "drill": "设两个拍子，第一拍出发、第二拍到达，重复同一个音程。",
+    "check": "连续两遍都能在第二拍到达目标音。",
+    "tempo": 50,
+    "subdiv": 1
+  },
+  {
+    "id": 35,
+    "title": "花舌",
+    "duration": "10:42",
+    "watch": "先听普通长音，再听花舌的声响变化。",
+    "drill": "选舒适音，一小节里交替试普通长音和一小段花舌。",
+    "check": "变化发生在预定拍点，收音也跟拍。",
+    "tempo": 52,
+    "subdiv": 1
+  },
+  {
+    "id": 36,
+    "title": "康定情歌【考级课】",
+    "duration": "9:35",
+    "watch": "听《康定情歌》时，挑一句最容易跟唱的，听它从第几拍进入。",
+    "drill": "把这一句唱两遍，手上同时打基本拍，再只吹第一个乐句。",
+    "check": "同一句连做两次，我都能在约定的拍子进入。",
+    "tempo": 56,
+    "subdiv": 1
+  },
+  {
+    "id": 37,
+    "title": "嘎达梅林【考级课】",
+    "duration": "12:23",
+    "watch": "听《嘎达梅林》时，挑一句最容易跟唱的，听它从第几拍进入。",
+    "drill": "把这一句唱两遍，手上同时打基本拍，再只吹第一个乐句。",
+    "check": "同一句连做两次，我都能在约定的拍子进入。",
+    "tempo": 56,
+    "subdiv": 1
+  },
+  {
+    "id": 38,
+    "title": "八段锦【考级课】",
+    "duration": "4:20",
+    "watch": "听《八段锦》时，挑一句最容易跟唱的，听它从第几拍进入。",
+    "drill": "把这一句唱两遍，手上同时打基本拍，再只吹第一个乐句。",
+    "check": "同一句连做两次，我都能在约定的拍子进入。",
+    "tempo": 56,
+    "subdiv": 1
+  },
+  {
+    "id": 39,
+    "title": "浏阳河【考级课】",
+    "duration": "16:19",
+    "watch": "听《浏阳河》时，挑一句最容易跟唱的，听它从第几拍进入。",
+    "drill": "把这一句唱两遍，手上同时打基本拍，再只吹第一个乐句。",
+    "check": "同一句连做两次，我都能在约定的拍子进入。",
+    "tempo": 56,
+    "subdiv": 1
+  },
+  {
+    "id": 40,
+    "title": "笛子教学-吐音与“降7”“还原7”音练习",
+    "duration": "12:01",
+    "watch": "对照示范里的降 7 和还原 7，留意换指与吐音咬合的位置。",
+    "drill": "先各吹一拍对比两个音，再把两个音放回选定的短句。",
+    "check": "我能区分两种指法，并让吐音准时。",
+    "tempo": 54,
+    "subdiv": 1
+  },
+  {
+    "id": 41,
+    "title": "茉莉花【二级考级】",
+    "duration": "7:09",
+    "watch": "听《茉莉花》时，挑一句最容易跟唱的，听它从第几拍进入。",
+    "drill": "把这一句唱两遍，手上同时打基本拍，再只吹第一个乐句。",
+    "check": "同一句连做两次，我都能在约定的拍子进入。",
+    "tempo": 56,
+    "subdiv": 1
+  },
+  {
+    "id": 42,
+    "title": "紫竹调【二级考级】",
+    "duration": "9:21",
+    "watch": "听《紫竹调》时，挑一句最容易跟唱的，听它从第几拍进入。",
+    "drill": "把这一句唱两遍，手上同时打基本拍，再只吹第一个乐句。",
+    "check": "同一句连做两次，我都能在约定的拍子进入。",
+    "tempo": 56,
+    "subdiv": 1
+  },
+  {
+    "id": 43,
+    "title": "苏武牧羊【二级考级】",
+    "duration": "8:19",
+    "watch": "听《苏武牧羊》时，挑一句最容易跟唱的，听它从第几拍进入。",
+    "drill": "把这一句唱两遍，手上同时打基本拍，再只吹第一个乐句。",
+    "check": "同一句连做两次，我都能在约定的拍子进入。",
+    "tempo": 56,
+    "subdiv": 1
+  },
+  {
+    "id": 44,
+    "title": "小开门【二级考级】",
+    "duration": "9:06",
+    "watch": "听《小开门》时，挑一句最容易跟唱的，听它从第几拍进入。",
+    "drill": "把这一句唱两遍，手上同时打基本拍，再只吹第一个乐句。",
+    "check": "同一句连做两次，我都能在约定的拍子进入。",
+    "tempo": 56,
+    "subdiv": 1
+  },
+  {
+    "id": 45,
+    "title": "句句双【二级考级】",
+    "duration": "8:08",
+    "watch": "听《句句双》时，挑一句最容易跟唱的，听它从第几拍进入。",
+    "drill": "把这一句唱两遍，手上同时打基本拍，再只吹第一个乐句。",
+    "check": "同一句连做两次，我都能在约定的拍子进入。",
+    "tempo": 56,
+    "subdiv": 1
+  },
+  {
+    "id": 46,
+    "title": "筒音",
+    "duration": "21:16",
+    "watch": "先确认老师这段示范采用的筒音指法。",
+    "drill": "对照自己的 F 调笛，辨认全按时的位置，再从一个熟悉的音开始慢吹。",
+    "check": "我能说出当前练的是哪套指法。",
+    "tempo": 0,
+    "subdiv": 1
+  },
+  {
+    "id": 47,
+    "title": "筒音【2】五声音阶",
+    "duration": "7:24",
+    "watch": "找出这套筒音指法下五声音阶的次序。",
+    "drill": "先上行再下行，各音两拍，只练最容易混淆的三个音。",
+    "check": "下行时仍能记清指法和拍数。",
+    "tempo": 54,
+    "subdiv": 1
+  },
+  {
+    "id": 48,
+    "title": "筒音【3】“fa”“升fa”",
+    "duration": "8:48",
+    "watch": "观察 fa 与升 fa 在示范中的指法差别。",
+    "drill": "先不吹交替摆出两套指法，再各吹两拍。",
+    "check": "换指用的时间没有挤占下一拍。",
+    "tempo": 52,
+    "subdiv": 1
+  },
+  {
+    "id": 49,
+    "title": "筒音【4】三吐与双吐",
+    "duration": "6:12",
+    "watch": "比较同一句中三吐与双吐的分组。",
+    "drill": "在基本拍上先念两下，再念三下，再选一个音慢吹两种分组。",
+    "check": "两种分组都能接回下一个基本拍。",
+    "tempo": 50,
+    "subdiv": 1
+  },
+  {
+    "id": 50,
+    "title": "筒音【5】吐音与八度",
+    "duration": "9:59",
+    "watch": "听八度转换前后的吐音是否都清楚。",
+    "drill": "先分别吹稳两个音，再慢速练八度连接，最后加吐音。",
+    "check": "高低音转换后，第一个音头仍在拍点上。",
+    "tempo": 52,
+    "subdiv": 1
+  },
+  {
+    "id": 51,
+    "title": "金蛇狂舞【三级考级】",
+    "duration": "14:36",
+    "watch": "听《金蛇狂舞》时，挑一句最容易跟唱的，听它从第几拍进入。",
+    "drill": "把这一句唱两遍，手上同时打基本拍，再只吹第一个乐句。",
+    "check": "同一句连做两次，我都能在约定的拍子进入。",
+    "tempo": 56,
+    "subdiv": 1
+  },
+  {
+    "id": 52,
+    "title": "花好月圆【三级考级】",
+    "duration": "14:17",
+    "watch": "听《花好月圆》时，挑一句最容易跟唱的，听它从第几拍进入。",
+    "drill": "把这一句唱两遍，手上同时打基本拍，再只吹第一个乐句。",
+    "check": "同一句连做两次，我都能在约定的拍子进入。",
+    "tempo": 56,
+    "subdiv": 1
+  },
+  {
+    "id": 53,
+    "title": "高山青【三级考级】",
+    "duration": "10:04",
+    "watch": "听《高山青》时，挑一句最容易跟唱的，听它从第几拍进入。",
+    "drill": "把这一句唱两遍，手上同时打基本拍，再只吹第一个乐句。",
+    "check": "同一句连做两次，我都能在约定的拍子进入。",
+    "tempo": 56,
+    "subdiv": 1
+  },
+  {
+    "id": 54,
+    "title": "一枝梅【三级考级】",
+    "duration": "9:03",
+    "watch": "听《一枝梅》时，挑一句最容易跟唱的，听它从第几拍进入。",
+    "drill": "把这一句唱两遍，手上同时打基本拍，再只吹第一个乐句。",
+    "check": "同一句连做两次，我都能在约定的拍子进入。",
+    "tempo": 56,
+    "subdiv": 1
+  },
+  {
+    "id": 55,
+    "title": "卖菜【四级考级】",
+    "duration": "17:40",
+    "watch": "听《卖菜》时，挑一句最容易跟唱的，听它从第几拍进入。",
+    "drill": "把这一句唱两遍，手上同时打基本拍，再只吹第一个乐句。",
+    "check": "同一句连做两次，我都能在约定的拍子进入。",
+    "tempo": 56,
+    "subdiv": 1
+  },
+  {
+    "id": 56,
+    "title": "卖菜—2【四级考级】",
+    "duration": "18:38",
+    "watch": "听《卖菜》时，挑出本集示范中最容易犹豫的换指，留意它前后各一个音。",
+    "drill": "只练换指前、换指处和换指后的三个音，再接回原句。",
+    "check": "换指后我仍能跟上下一拍。",
+    "tempo": 56,
+    "subdiv": 1
+  },
+  {
+    "id": 57,
+    "title": "卖菜—3【四级考级】",
+    "duration": "11:01",
+    "watch": "听《卖菜》时，找一处想换气的位置，听前一句的收尾和后一句的开头。",
+    "drill": "先用手拍出两句之间的间隔，再持笛练句尾、换气和重进。",
+    "check": "换气后的音能够准时接上。",
+    "tempo": 56,
+    "subdiv": 1
+  },
+  {
+    "id": 58,
+    "title": "卖菜—4【四级考级】",
+    "duration": "12:17",
+    "watch": "听《卖菜》时，找出一组较密的音，听它归在哪个基本拍里。",
+    "drill": "把较密的一拍单独慢练，然后连上前后各一拍。",
+    "check": "音符较多的一拍没有越过下一拍。",
+    "tempo": 56,
+    "subdiv": 1
+  },
+  {
+    "id": 59,
+    "title": "卖菜—5【四级考级】",
+    "duration": "9:41",
+    "watch": "听《卖菜》时，听各句怎样连起来，记住最容易加快的地方。",
+    "drill": "连吹两个短句，只在每句开头核对基本拍，再把两句完整接起来。",
+    "check": "前句收尾和后句开头都能跟上同一个脉搏。",
+    "tempo": 56,
+    "subdiv": 1
+  },
+  {
+    "id": 60,
+    "title": "欢乐歌【四级考级】",
+    "duration": "27:54",
+    "watch": "听《欢乐歌》时，挑一句最容易跟唱的，听它从第几拍进入。",
+    "drill": "把这一句唱两遍，手上同时打基本拍，再只吹第一个乐句。",
+    "check": "同一句连做两次，我都能在约定的拍子进入。",
+    "tempo": 56,
+    "subdiv": 1
+  },
+  {
+    "id": 61,
+    "title": "欢乐歌—2【四级考级】",
+    "duration": "12:06",
+    "watch": "听《欢乐歌》时，挑出本集示范中最容易犹豫的换指，留意它前后各一个音。",
+    "drill": "只练换指前、换指处和换指后的三个音，再接回原句。",
+    "check": "换指后我仍能跟上下一拍。",
+    "tempo": 56,
+    "subdiv": 1
+  },
+  {
+    "id": 62,
+    "title": "欢乐歌—3【四级考级】",
+    "duration": "9:00",
+    "watch": "听《欢乐歌》时，找一处想换气的位置，听前一句的收尾和后一句的开头。",
+    "drill": "先用手拍出两句之间的间隔，再持笛练句尾、换气和重进。",
+    "check": "换气后的音能够准时接上。",
+    "tempo": 56,
+    "subdiv": 1
+  },
+  {
+    "id": 63,
+    "title": "欢乐歌—4【四级考级】",
+    "duration": "7:51",
+    "watch": "听《欢乐歌》时，找出一组较密的音，听它归在哪个基本拍里。",
+    "drill": "把较密的一拍单独慢练，然后连上前后各一拍。",
+    "check": "音符较多的一拍没有越过下一拍。",
+    "tempo": 56,
+    "subdiv": 1
+  },
+  {
+    "id": 64,
+    "title": "欢乐歌（曲目演示）",
+    "duration": "6:10",
+    "watch": "先听一遍《欢乐歌》的完整演示，记下你最想模仿的一句。",
+    "drill": "第二遍只在这句打拍，听完用自己的速度吹一次，然后再回视频对照句尾。",
+    "check": "我能指出自己的句尾与示范在节奏上的一个相同点或差别。",
+    "tempo": 56,
+    "subdiv": 1
+  },
+  {
+    "id": 65,
+    "title": "赶路【四级考级】",
+    "duration": "8:54",
+    "watch": "听《赶路》时，挑一句最容易跟唱的，听它从第几拍进入。",
+    "drill": "把这一句唱两遍，手上同时打基本拍，再只吹第一个乐句。",
+    "check": "同一句连做两次，我都能在约定的拍子进入。",
+    "tempo": 56,
+    "subdiv": 1
+  },
+  {
+    "id": 66,
+    "title": "赶路—2【四级考级】",
+    "duration": "9:13",
+    "watch": "听《赶路》时，挑出本集示范中最容易犹豫的换指，留意它前后各一个音。",
+    "drill": "只练换指前、换指处和换指后的三个音，再接回原句。",
+    "check": "换指后我仍能跟上下一拍。",
+    "tempo": 56,
+    "subdiv": 1
+  },
+  {
+    "id": 67,
+    "title": "赶路—3【四级考级】",
+    "duration": "11:32",
+    "watch": "听《赶路》时，找一处想换气的位置，听前一句的收尾和后一句的开头。",
+    "drill": "先用手拍出两句之间的间隔，再持笛练句尾、换气和重进。",
+    "check": "换气后的音能够准时接上。",
+    "tempo": 56,
+    "subdiv": 1
+  },
+  {
+    "id": 68,
+    "title": "赶路—4【四级考级】",
+    "duration": "6:13",
+    "watch": "听《赶路》时，找出一组较密的音，听它归在哪个基本拍里。",
+    "drill": "把较密的一拍单独慢练，然后连上前后各一拍。",
+    "check": "音符较多的一拍没有越过下一拍。",
+    "tempo": 56,
+    "subdiv": 1
+  },
+  {
+    "id": 69,
+    "title": "赶路（曲目演示）",
+    "duration": "4:17",
+    "watch": "先听一遍《赶路》的完整演示，记下你最想模仿的一句。",
+    "drill": "第二遍只在这句打拍，听完用自己的速度吹一次，然后再回视频对照句尾。",
+    "check": "我能指出自己的句尾与示范在节奏上的一个相同点或差别。",
+    "tempo": 56,
+    "subdiv": 1
+  },
+  {
+    "id": 70,
+    "title": "姑苏行【五级考级】",
+    "duration": "18:04",
+    "watch": "听《姑苏行》时，挑一句最容易跟唱的，听它从第几拍进入。",
+    "drill": "把这一句唱两遍，手上同时打基本拍，再只吹第一个乐句。",
+    "check": "同一句连做两次，我都能在约定的拍子进入。",
+    "tempo": 56,
+    "subdiv": 1
+  },
+  {
+    "id": 71,
+    "title": "姑苏行—2【五级考级】",
+    "duration": "11:33",
+    "watch": "听《姑苏行》时，挑出本集示范中最容易犹豫的换指，留意它前后各一个音。",
+    "drill": "只练换指前、换指处和换指后的三个音，再接回原句。",
+    "check": "换指后我仍能跟上下一拍。",
+    "tempo": 56,
+    "subdiv": 1
+  },
+  {
+    "id": 72,
+    "title": "姑苏行—3【五级考级】",
+    "duration": "18:29",
+    "watch": "听《姑苏行》时，找一处想换气的位置，听前一句的收尾和后一句的开头。",
+    "drill": "先用手拍出两句之间的间隔，再持笛练句尾、换气和重进。",
+    "check": "换气后的音能够准时接上。",
+    "tempo": 56,
+    "subdiv": 1
+  },
+  {
+    "id": 73,
+    "title": "姑苏行—4【五级考级】",
+    "duration": "12:14",
+    "watch": "听《姑苏行》时，找出一组较密的音，听它归在哪个基本拍里。",
+    "drill": "把较密的一拍单独慢练，然后连上前后各一拍。",
+    "check": "音符较多的一拍没有越过下一拍。",
+    "tempo": 56,
+    "subdiv": 1
+  },
+  {
+    "id": 74,
+    "title": "姑苏行—5【五级考级】",
+    "duration": "5:04",
+    "watch": "听《姑苏行》时，听各句怎样连起来，记住最容易加快的地方。",
+    "drill": "连吹两个短句，只在每句开头核对基本拍，再把两句完整接起来。",
+    "check": "前句收尾和后句开头都能跟上同一个脉搏。",
+    "tempo": 56,
+    "subdiv": 1
+  },
+  {
+    "id": 75,
+    "title": "姑苏行（曲目演示）",
+    "duration": "6:26",
+    "watch": "先听一遍《姑苏行》的完整演示，记下你最想模仿的一句。",
+    "drill": "第二遍只在这句打拍，听完用自己的速度吹一次，然后再回视频对照句尾。",
+    "check": "我能指出自己的句尾与示范在节奏上的一个相同点或差别。",
+    "tempo": 56,
+    "subdiv": 1
+  },
+  {
+    "id": 76,
+    "title": "扬鞭催马运粮忙【五级考级】",
+    "duration": "14:57",
+    "watch": "听《扬鞭催马运粮忙》时，挑一句最容易跟唱的，听它从第几拍进入。",
+    "drill": "把这一句唱两遍，手上同时打基本拍，再只吹第一个乐句。",
+    "check": "同一句连做两次，我都能在约定的拍子进入。",
+    "tempo": 56,
+    "subdiv": 1
+  },
+  {
+    "id": 77,
+    "title": "扬鞭催马运粮忙—2【五级考级】",
+    "duration": "8:55",
+    "watch": "听《扬鞭催马运粮忙》时，挑出本集示范中最容易犹豫的换指，留意它前后各一个音。",
+    "drill": "只练换指前、换指处和换指后的三个音，再接回原句。",
+    "check": "换指后我仍能跟上下一拍。",
+    "tempo": 56,
+    "subdiv": 1
+  },
+  {
+    "id": 78,
+    "title": "扬鞭催马运粮忙—3【五级考级】",
+    "duration": "15:28",
+    "watch": "听《扬鞭催马运粮忙》时，找一处想换气的位置，听前一句的收尾和后一句的开头。",
+    "drill": "先用手拍出两句之间的间隔，再持笛练句尾、换气和重进。",
+    "check": "换气后的音能够准时接上。",
+    "tempo": 56,
+    "subdiv": 1
+  },
+  {
+    "id": 79,
+    "title": "扬鞭催马运粮忙—4【五级考级】",
+    "duration": "9:44",
+    "watch": "听《扬鞭催马运粮忙》时，找出一组较密的音，听它归在哪个基本拍里。",
+    "drill": "把较密的一拍单独慢练，然后连上前后各一拍。",
+    "check": "音符较多的一拍没有越过下一拍。",
+    "tempo": 56,
+    "subdiv": 1
+  },
+  {
+    "id": 80,
+    "title": "扬鞭催马运粮忙（曲目演示）",
+    "duration": "4:35",
+    "watch": "先听一遍《扬鞭催马运粮忙》的完整演示，记下你最想模仿的一句。",
+    "drill": "第二遍只在这句打拍，听完用自己的速度吹一次，然后再回视频对照句尾。",
+    "check": "我能指出自己的句尾与示范在节奏上的一个相同点或差别。",
+    "tempo": 56,
+    "subdiv": 1
+  },
+  {
+    "id": 81,
+    "title": "塔塔尔族舞曲【五级考级】",
+    "duration": "9:28",
+    "watch": "听《塔塔尔族舞曲》时，挑一句最容易跟唱的，听它从第几拍进入。",
+    "drill": "把这一句唱两遍，手上同时打基本拍，再只吹第一个乐句。",
+    "check": "同一句连做两次，我都能在约定的拍子进入。",
+    "tempo": 56,
+    "subdiv": 1
+  },
+  {
+    "id": 82,
+    "title": "塔塔尔族舞曲—2【五级考级】",
+    "duration": "8:59",
+    "watch": "听《塔塔尔族舞曲》时，挑出本集示范中最容易犹豫的换指，留意它前后各一个音。",
+    "drill": "只练换指前、换指处和换指后的三个音，再接回原句。",
+    "check": "换指后我仍能跟上下一拍。",
+    "tempo": 56,
+    "subdiv": 1
+  },
+  {
+    "id": 83,
+    "title": "塔塔尔族舞曲——3【五级考级】",
+    "duration": "7:58",
+    "watch": "听《塔塔尔族舞曲》时，找一处想换气的位置，听前一句的收尾和后一句的开头。",
+    "drill": "先用手拍出两句之间的间隔，再持笛练句尾、换气和重进。",
+    "check": "换气后的音能够准时接上。",
+    "tempo": 56,
+    "subdiv": 1
+  },
+  {
+    "id": 84,
+    "title": "塔塔尔族舞曲（曲目演示）",
+    "duration": "4:00",
+    "watch": "先听一遍《塔塔尔族舞曲》的完整演示，记下你最想模仿的一句。",
+    "drill": "第二遍只在这句打拍，听完用自己的速度吹一次，然后再回视频对照句尾。",
+    "check": "我能指出自己的句尾与示范在节奏上的一个相同点或差别。",
+    "tempo": 56,
+    "subdiv": 1
+  },
+  {
+    "id": 85,
+    "title": "五梆子【六级考级】",
+    "duration": "13:56",
+    "watch": "听《五梆子》时，挑一句最容易跟唱的，听它从第几拍进入。",
+    "drill": "把这一句唱两遍，手上同时打基本拍，再只吹第一个乐句。",
+    "check": "同一句连做两次，我都能在约定的拍子进入。",
+    "tempo": 56,
+    "subdiv": 1
+  },
+  {
+    "id": 86,
+    "title": "五梆子—2【六级考级】",
+    "duration": "8:49",
+    "watch": "听《五梆子》时，挑出本集示范中最容易犹豫的换指，留意它前后各一个音。",
+    "drill": "只练换指前、换指处和换指后的三个音，再接回原句。",
+    "check": "换指后我仍能跟上下一拍。",
+    "tempo": 56,
+    "subdiv": 1
+  },
+  {
+    "id": 87,
+    "title": "五梆子—3【六级考级】",
+    "duration": "6:16",
+    "watch": "听《五梆子》时，找一处想换气的位置，听前一句的收尾和后一句的开头。",
+    "drill": "先用手拍出两句之间的间隔，再持笛练句尾、换气和重进。",
+    "check": "换气后的音能够准时接上。",
+    "tempo": 56,
+    "subdiv": 1
+  },
+  {
+    "id": 88,
+    "title": "五梆子—4【六级考级】",
+    "duration": "7:11",
+    "watch": "听《五梆子》时，找出一组较密的音，听它归在哪个基本拍里。",
+    "drill": "把较密的一拍单独慢练，然后连上前后各一拍。",
+    "check": "音符较多的一拍没有越过下一拍。",
+    "tempo": 56,
+    "subdiv": 1
+  },
+  {
+    "id": 89,
+    "title": "五梆子（曲目演示）",
+    "duration": "3:46",
+    "watch": "先听一遍《五梆子》的完整演示，记下你最想模仿的一句。",
+    "drill": "第二遍只在这句打拍，听完用自己的速度吹一次，然后再回视频对照句尾。",
+    "check": "我能指出自己的句尾与示范在节奏上的一个相同点或差别。",
+    "tempo": 56,
+    "subdiv": 1
+  },
+  {
+    "id": 90,
+    "title": "喜相逢【六级考级】",
+    "duration": "14:25",
+    "watch": "听《喜相逢》时，挑一句最容易跟唱的，听它从第几拍进入。",
+    "drill": "把这一句唱两遍，手上同时打基本拍，再只吹第一个乐句。",
+    "check": "同一句连做两次，我都能在约定的拍子进入。",
+    "tempo": 56,
+    "subdiv": 1
+  },
+  {
+    "id": 91,
+    "title": "喜相逢—2【六级考级】",
+    "duration": "5:14",
+    "watch": "听《喜相逢》时，挑出本集示范中最容易犹豫的换指，留意它前后各一个音。",
+    "drill": "只练换指前、换指处和换指后的三个音，再接回原句。",
+    "check": "换指后我仍能跟上下一拍。",
+    "tempo": 56,
+    "subdiv": 1
+  },
+  {
+    "id": 92,
+    "title": "喜相逢—3【六级考级】",
+    "duration": "6:48",
+    "watch": "听《喜相逢》时，找一处想换气的位置，听前一句的收尾和后一句的开头。",
+    "drill": "先用手拍出两句之间的间隔，再持笛练句尾、换气和重进。",
+    "check": "换气后的音能够准时接上。",
+    "tempo": 56,
+    "subdiv": 1
+  },
+  {
+    "id": 93,
+    "title": "喜相逢—4【六级考级】",
+    "duration": "8:16",
+    "watch": "听《喜相逢》时，找出一组较密的音，听它归在哪个基本拍里。",
+    "drill": "把较密的一拍单独慢练，然后连上前后各一拍。",
+    "check": "音符较多的一拍没有越过下一拍。",
+    "tempo": 56,
+    "subdiv": 1
+  },
+  {
+    "id": 94,
+    "title": "喜相逢（曲目演示）",
+    "duration": "3:34",
+    "watch": "先听一遍《喜相逢》的完整演示，记下你最想模仿的一句。",
+    "drill": "第二遍只在这句打拍，听完用自己的速度吹一次，然后再回视频对照句尾。",
+    "check": "我能指出自己的句尾与示范在节奏上的一个相同点或差别。",
+    "tempo": 56,
+    "subdiv": 1
+  },
+  {
+    "id": 95,
+    "title": "行街【六级考级】",
+    "duration": "20:11",
+    "watch": "听《行街》时，挑一句最容易跟唱的，听它从第几拍进入。",
+    "drill": "把这一句唱两遍，手上同时打基本拍，再只吹第一个乐句。",
+    "check": "同一句连做两次，我都能在约定的拍子进入。",
+    "tempo": 56,
+    "subdiv": 1
+  },
+  {
+    "id": 96,
+    "title": "行街—2【六级考级】",
+    "duration": "11:33",
+    "watch": "听《行街》时，挑出本集示范中最容易犹豫的换指，留意它前后各一个音。",
+    "drill": "只练换指前、换指处和换指后的三个音，再接回原句。",
+    "check": "换指后我仍能跟上下一拍。",
+    "tempo": 56,
+    "subdiv": 1
+  },
+  {
+    "id": 97,
+    "title": "行街—3【六级考级】",
+    "duration": "7:56",
+    "watch": "听《行街》时，找一处想换气的位置，听前一句的收尾和后一句的开头。",
+    "drill": "先用手拍出两句之间的间隔，再持笛练句尾、换气和重进。",
+    "check": "换气后的音能够准时接上。",
+    "tempo": 56,
+    "subdiv": 1
+  },
+  {
+    "id": 98,
+    "title": "行街—4【六级考级】",
+    "duration": "8:05",
+    "watch": "听《行街》时，找出一组较密的音，听它归在哪个基本拍里。",
+    "drill": "把较密的一拍单独慢练，然后连上前后各一拍。",
+    "check": "音符较多的一拍没有越过下一拍。",
+    "tempo": 56,
+    "subdiv": 1
+  },
+  {
+    "id": 99,
+    "title": "行街—5【六级考级】",
+    "duration": "5:14",
+    "watch": "听《行街》时，听各句怎样连起来，记住最容易加快的地方。",
+    "drill": "连吹两个短句，只在每句开头核对基本拍，再把两句完整接起来。",
+    "check": "前句收尾和后句开头都能跟上同一个脉搏。",
+    "tempo": 56,
+    "subdiv": 1
+  },
+  {
+    "id": 100,
+    "title": "行街（曲目演示）",
+    "duration": "6:44",
+    "watch": "先听一遍《行街》的完整演示，记下你最想模仿的一句。",
+    "drill": "第二遍只在这句打拍，听完用自己的速度吹一次，然后再回视频对照句尾。",
+    "check": "我能指出自己的句尾与示范在节奏上的一个相同点或差别。",
+    "tempo": 56,
+    "subdiv": 1
+  }
+];
+const chapters = [[1,9,'入门与单吐'],[10,20,'叠音、双吐与三吐'],[21,35,'装饰音与演奏技法'],[36,45,'入门曲目与二级曲目'],[46,54,'筒音与三级曲目'],[55,69,'四级曲目'],[70,84,'五级曲目'],[85,100,'六级曲目']];
+const douyinLessons = [
+  {
+    "id": 1,
+    "videoId": "7632291171166898106",
+    "title": "笛子怎么吹响",
+    "drill": "先找吹孔、膜孔和六个指孔，再对镜试吹，记住第一次稳定吹响时的角度。"
+  },
+  {
+    "id": 2,
+    "videoId": "7633033853364640881",
+    "title": "持笛姿势",
+    "drill": "对镜观察两手位置，放松手腕，把竹笛平稳地拿起、放下三次。"
+  },
+  {
+    "id": 3,
+    "videoId": "7633786068693009329",
+    "title": "识谱与吹响 1、2、3",
+    "drill": "对照视频里的三个指法图，依次试吹中音 1、2、3，注意指腹盖严。片尾显示指法图。"
+  },
+  {
+    "id": 4,
+    "videoId": "7634547598074479793",
+    "title": "低音怎么吹",
+    "drill": "从一个容易吹响的低音开始，用同样的持笛位置重复起音。"
+  },
+  {
+    "id": 5,
+    "videoId": "7635256277585460593",
+    "title": "贴笛膜",
+    "drill": "看清笛膜放置的方向和老师怎样调整松紧，再试吹同一个音作比较。"
+  },
+  {
+    "id": 6,
+    "videoId": "7636000261819530826",
+    "title": "《龙的传人》",
+    "drill": "先唱谱上的长短，再从第一句慢吹。留意低音 6 延长时仍要数拍。",
+    "score": {
+      "title": "龙的传人",
+      "scope": "第一句",
+      "time": "02:35",
+      "tip": "在第一个低音 6 上数两拍。",
+      "bars": [
+        [
+          [
+            "6",
+            4,
+            -1,
+            ""
+          ],
+          [
+            "—",
+            4,
+            0,
+            ""
+          ],
+          [
+            "7",
+            4,
+            -1,
+            ""
+          ],
+          [
+            "1",
+            4,
+            0,
+            ""
+          ]
+        ],
+        [
+          [
+            "2",
+            4,
+            0,
+            ""
+          ],
+          [
+            "—",
+            4,
+            0,
+            ""
+          ],
+          [
+            "3",
+            4,
+            0,
+            ""
+          ],
+          [
+            "2",
+            4,
+            0,
+            ""
+          ]
+        ],
+        [
+          [
+            "1",
+            4,
+            0,
+            ""
+          ],
+          [
+            "—",
+            4,
+            0,
+            ""
+          ],
+          [
+            "1",
+            4,
+            0,
+            ""
+          ],
+          [
+            "7",
+            4,
+            -1,
+            ""
+          ]
+        ],
+        [
+          [
+            "6",
+            4,
+            -1,
+            ""
+          ],
+          [
+            "—",
+            4,
+            0,
+            ""
+          ],
+          [
+            "—",
+            4,
+            0,
+            ""
+          ],
+          [
+            "—",
+            4,
+            0,
+            ""
+          ]
+        ]
+      ],
+      "unit": "小节",
+      "full": false,
+      "sourceVideoId": "7636000261819530826"
+    }
+  },
+  {
+    "id": 7,
+    "videoId": "7636757624570033585",
+    "title": "新手常见问题",
+    "drill": "选出自己遇到的一个问题，照着这段示范调整一次，再用相同动作复查。"
+  },
+  {
+    "id": 8,
+    "videoId": "7637486154976002545",
+    "title": "腹式呼吸",
+    "drill": "跟随示范体会吸气和呼气的动作，用一个舒适的长音试一次。"
+  },
+  {
+    "id": 9,
+    "videoId": "7638613510654622129",
+    "title": "四短一长",
+    "drill": "同一个音先短吹四次，再吹满四拍。保持基本拍不动，然后换到下一个音。",
+    "score": {
+      "title": "四短一长",
+      "scope": "整条练习",
+      "time": "02:36",
+      "tip": "每个音先短吹四次，再用一口气吹满四拍。",
+      "bars": [
+        [
+          [
+            "3",
+            4,
+            0,
+            ""
+          ],
+          [
+            "3",
+            4,
+            0,
+            ""
+          ],
+          [
+            "3",
+            4,
+            0,
+            ""
+          ],
+          [
+            "3",
+            4,
+            0,
+            ""
+          ]
+        ],
+        [
+          [
+            "3",
+            4,
+            0,
+            ""
+          ],
+          [
+            "—",
+            4,
+            0,
+            ""
+          ],
+          [
+            "—",
+            4,
+            0,
+            ""
+          ],
+          [
+            "—",
+            4,
+            0,
+            ""
+          ]
+        ],
+        [
+          [
+            "2",
+            4,
+            0,
+            ""
+          ],
+          [
+            "2",
+            4,
+            0,
+            ""
+          ],
+          [
+            "2",
+            4,
+            0,
+            ""
+          ],
+          [
+            "2",
+            4,
+            0,
+            ""
+          ]
+        ],
+        [
+          [
+            "2",
+            4,
+            0,
+            ""
+          ],
+          [
+            "—",
+            4,
+            0,
+            ""
+          ],
+          [
+            "—",
+            4,
+            0,
+            ""
+          ],
+          [
+            "—",
+            4,
+            0,
+            ""
+          ]
+        ],
+        [
+          [
+            "1",
+            4,
+            0,
+            ""
+          ],
+          [
+            "1",
+            4,
+            0,
+            ""
+          ],
+          [
+            "1",
+            4,
+            0,
+            ""
+          ],
+          [
+            "1",
+            4,
+            0,
+            ""
+          ]
+        ],
+        [
+          [
+            "1",
+            4,
+            0,
+            ""
+          ],
+          [
+            "—",
+            4,
+            0,
+            ""
+          ],
+          [
+            "—",
+            4,
+            0,
+            ""
+          ],
+          [
+            "—",
+            4,
+            0,
+            ""
+          ]
+        ],
+        [
+          [
+            "7",
+            4,
+            -1,
+            ""
+          ],
+          [
+            "7",
+            4,
+            -1,
+            ""
+          ],
+          [
+            "7",
+            4,
+            -1,
+            ""
+          ],
+          [
+            "7",
+            4,
+            -1,
+            ""
+          ]
+        ],
+        [
+          [
+            "7",
+            4,
+            -1,
+            ""
+          ],
+          [
+            "—",
+            4,
+            0,
+            ""
+          ],
+          [
+            "—",
+            4,
+            0,
+            ""
+          ],
+          [
+            "—",
+            4,
+            0,
+            ""
+          ]
+        ],
+        [
+          [
+            "6",
+            4,
+            -1,
+            ""
+          ],
+          [
+            "6",
+            4,
+            -1,
+            ""
+          ],
+          [
+            "6",
+            4,
+            -1,
+            ""
+          ],
+          [
+            "6",
+            4,
+            -1,
+            ""
+          ]
+        ],
+        [
+          [
+            "6",
+            4,
+            -1,
+            ""
+          ],
+          [
+            "—",
+            4,
+            0,
+            ""
+          ],
+          [
+            "—",
+            4,
+            0,
+            ""
+          ],
+          [
+            "—",
+            4,
+            0,
+            ""
+          ]
+        ],
+        [
+          [
+            "5",
+            4,
+            -1,
+            ""
+          ],
+          [
+            "5",
+            4,
+            -1,
+            ""
+          ],
+          [
+            "5",
+            4,
+            -1,
+            ""
+          ],
+          [
+            "5",
+            4,
+            -1,
+            ""
+          ]
+        ],
+        [
+          [
+            "5",
+            4,
+            -1,
+            ""
+          ],
+          [
+            "—",
+            4,
+            0,
+            ""
+          ],
+          [
+            "—",
+            4,
+            0,
+            ""
+          ],
+          [
+            "—",
+            4,
+            0,
+            ""
+          ]
+        ]
+      ],
+      "unit": "小节",
+      "full": true,
+      "sourceVideoId": "7638613510654622129"
+    }
+  },
+  {
+    "id": 10,
+    "videoId": "7639709787558636657",
+    "title": "单吐与跟练",
+    "drill": "用同一个音练均匀的吐音，听每一次音头是否都落在拍点上。",
+    "score": {
+      "title": "龙的传人 · 单吐",
+      "scope": "第一句",
+      "time": "03:05",
+      "tip": "按原片的连线换指，留意 V 处的换气。提示音只帮助找音的位置。",
+      "bars": [
+        [
+          [
+            "6",
+            4,
+            -1,
+            ""
+          ],
+          [
+            "—",
+            4,
+            0,
+            ""
+          ],
+          [
+            "7",
+            4,
+            -1,
+            "连入"
+          ],
+          [
+            "1",
+            4,
+            0,
+            ""
+          ]
+        ],
+        [
+          [
+            "2",
+            4,
+            0,
+            ""
+          ],
+          [
+            "—",
+            4,
+            0,
+            ""
+          ],
+          [
+            "3",
+            4,
+            0,
+            "换气·连入"
+          ],
+          [
+            "2",
+            4,
+            0,
+            ""
+          ]
+        ],
+        [
+          [
+            "1",
+            4,
+            0,
+            ""
+          ],
+          [
+            "—",
+            4,
+            0,
+            ""
+          ],
+          [
+            "1",
+            4,
+            0,
+            "换气·连入"
+          ],
+          [
+            "7",
+            4,
+            -1,
+            ""
+          ]
+        ],
+        [
+          [
+            "6",
+            4,
+            -1,
+            ""
+          ],
+          [
+            "—",
+            4,
+            0,
+            ""
+          ],
+          [
+            "—",
+            4,
+            0,
+            ""
+          ],
+          [
+            "—",
+            4,
+            0,
+            ""
+          ]
+        ]
+      ],
+      "unit": "小节",
+      "full": false,
+      "sourceVideoId": "7639709787558636657"
+    }
+  },
+  {
+    "id": 11,
+    "videoId": "7640454689109494769",
+    "title": "中音 4 和中音 5",
+    "drill": "先分别吹稳两个音，再对照原片连起来换指。"
+  },
+  {
+    "id": 12,
+    "videoId": "7641213170413460581",
+    "title": "《画皮》插曲",
+    "drill": "在练习句里找出中音 5，先唱到它，再把前后两个音接起来。",
+    "score": {
+      "title": "《画皮》插曲",
+      "scope": "第一行",
+      "time": "02:54",
+      "tip": "数满每个延长拍，再进入下一个音。",
+      "bars": [
+        [
+          [
+            "3",
+            4,
+            0,
+            ""
+          ],
+          [
+            "5",
+            4,
+            0,
+            ""
+          ],
+          [
+            "2",
+            4,
+            0,
+            ""
+          ],
+          [
+            "—",
+            4,
+            0,
+            ""
+          ]
+        ],
+        [
+          [
+            "2",
+            4,
+            0,
+            ""
+          ],
+          [
+            "3",
+            4,
+            0,
+            ""
+          ],
+          [
+            "1",
+            4,
+            0,
+            ""
+          ],
+          [
+            "—",
+            4,
+            0,
+            ""
+          ]
+        ],
+        [
+          [
+            "6",
+            4,
+            -1,
+            ""
+          ],
+          [
+            "1",
+            4,
+            0,
+            ""
+          ],
+          [
+            "2",
+            4,
+            0,
+            ""
+          ],
+          [
+            "3",
+            4,
+            0,
+            ""
+          ]
+        ],
+        [
+          [
+            "1",
+            4,
+            0,
+            ""
+          ],
+          [
+            "2",
+            4,
+            0,
+            ""
+          ],
+          [
+            "3",
+            4,
+            0,
+            ""
+          ],
+          [
+            "—",
+            4,
+            0,
+            ""
+          ]
+        ]
+      ],
+      "unit": "小节",
+      "full": false,
+      "sourceVideoId": "7641213170413460581"
+    }
+  },
+  {
+    "id": 13,
+    "videoId": "7642306483733418170",
+    "title": "《幻化人形》与中音 6",
+    "drill": "先找到中音 6 的指法，再听原曲示范里第一次进入这个音的位置。",
+    "score": {
+      "title": "幻化人形",
+      "scope": "第一行",
+      "time": "03:39",
+      "tip": "这里每句数六拍，连线内的音一口气吹出。",
+      "bars": [
+        [
+          [
+            "3",
+            4,
+            0,
+            "连入"
+          ],
+          [
+            "2",
+            4,
+            0,
+            ""
+          ],
+          [
+            "3",
+            4,
+            0,
+            ""
+          ],
+          [
+            "3",
+            4,
+            0,
+            ""
+          ],
+          [
+            "3",
+            4,
+            0,
+            ""
+          ],
+          [
+            "—",
+            4,
+            0,
+            ""
+          ]
+        ],
+        [
+          [
+            "2",
+            4,
+            0,
+            "连入"
+          ],
+          [
+            "3",
+            4,
+            0,
+            ""
+          ],
+          [
+            "2",
+            4,
+            0,
+            ""
+          ],
+          [
+            "2",
+            4,
+            0,
+            ""
+          ],
+          [
+            "6",
+            4,
+            -1,
+            ""
+          ],
+          [
+            "—",
+            4,
+            0,
+            ""
+          ]
+        ]
+      ],
+      "unit": "句",
+      "full": false,
+      "sourceVideoId": "7642306483733418170"
+    }
+  },
+  {
+    "id": 14,
+    "videoId": "7643443321109801457",
+    "title": "长音",
+    "drill": "用能轻松吹稳的速度开始，记住一个长音从哪拍开始、哪拍结束。"
+  },
+  {
+    "id": 15,
+    "videoId": "7644162816311709625",
+    "title": "《送别》",
+    "drill": "先唱第一句，圈出中音 7 与高音 1，回到笛子上慢慢连接这两个音。",
+    "score": {
+      "title": "送别",
+      "scope": "开头两小节",
+      "time": "07:08",
+      "tip": "第一小节的 3、5 各半拍，然后把高音 1 吹满两拍。",
+      "bars": [
+        [
+          [
+            "5",
+            4,
+            0,
+            ""
+          ],
+          [
+            "3",
+            2,
+            0,
+            "连入"
+          ],
+          [
+            "5",
+            2,
+            0,
+            ""
+          ],
+          [
+            "1",
+            4,
+            1,
+            ""
+          ],
+          [
+            "—",
+            4,
+            0,
+            ""
+          ]
+        ],
+        [
+          [
+            "6",
+            4,
+            0,
+            ""
+          ],
+          [
+            "1",
+            2,
+            1,
+            "连入"
+          ],
+          [
+            "6",
+            2,
+            0,
+            ""
+          ],
+          [
+            "5",
+            4,
+            0,
+            ""
+          ],
+          [
+            "—",
+            4,
+            0,
+            ""
+          ]
+        ]
+      ],
+      "unit": "小节",
+      "full": false,
+      "sourceVideoId": "7644162816311709625"
+    }
+  },
+  {
+    "id": 16,
+    "videoId": "7645273488295860849",
+    "title": "五声音阶与轻吐",
+    "drill": "看清连线内的两个音，跟拍换指。在新的音组开始处练轻吐。",
+    "score": {
+      "title": "五声音阶与轻吐",
+      "scope": "开头一小节",
+      "time": "01:49",
+      "tip": "每拍两个音，每对音的第一个轻吐，第二个只换指。",
+      "bars": [
+        [
+          [
+            "5",
+            2,
+            -1,
+            "轻吐"
+          ],
+          [
+            "6",
+            2,
+            -1,
+            ""
+          ],
+          [
+            "1",
+            2,
+            0,
+            "轻吐"
+          ],
+          [
+            "2",
+            2,
+            0,
+            ""
+          ],
+          [
+            "6",
+            2,
+            -1,
+            "轻吐"
+          ],
+          [
+            "1",
+            2,
+            0,
+            ""
+          ],
+          [
+            "2",
+            2,
+            0,
+            "轻吐"
+          ],
+          [
+            "3",
+            2,
+            0,
+            ""
+          ]
+        ]
+      ],
+      "unit": "小节",
+      "full": false,
+      "sourceVideoId": "7645273488295860849"
+    }
+  },
+  {
+    "id": 17,
+    "videoId": "7646389578161813689",
+    "title": "打音",
+    "drill": "先练主音，再把打音放回示范里的位置，听下一拍是否准时。",
+    "score": {
+      "title": "幻化人形 · 打音",
+      "scope": "开头两句",
+      "time": "03:28",
+      "tip": "先跟稳重复的 3 和 2，再跟老师加上打音。",
+      "bars": [
+        [
+          [
+            "3",
+            4,
+            0,
+            "连入"
+          ],
+          [
+            "2",
+            4,
+            0,
+            ""
+          ],
+          [
+            "3",
+            4,
+            0,
+            ""
+          ],
+          [
+            "3",
+            4,
+            0,
+            ""
+          ],
+          [
+            "3",
+            4,
+            0,
+            ""
+          ],
+          [
+            "—",
+            4,
+            0,
+            ""
+          ]
+        ],
+        [
+          [
+            "2",
+            4,
+            0,
+            "连入"
+          ],
+          [
+            "3",
+            4,
+            0,
+            ""
+          ],
+          [
+            "2",
+            4,
+            0,
+            ""
+          ],
+          [
+            "2",
+            4,
+            0,
+            ""
+          ],
+          [
+            "6",
+            4,
+            -1,
+            ""
+          ],
+          [
+            "—",
+            4,
+            0,
+            ""
+          ]
+        ]
+      ],
+      "unit": "句",
+      "full": false,
+      "sourceVideoId": "7646389578161813689"
+    }
+  },
+  {
+    "id": 18,
+    "videoId": "7647504742533319027",
+    "title": "《Eutopia》逐句练习",
+    "drill": "选一句听两遍，先拍节奏，再跟视频吹一遍。",
+    "score": {
+      "title": "Eutopia",
+      "scope": "第一句",
+      "time": "03:53",
+      "tip": "跟着谱面数六拍，最后的 2 占三拍。",
+      "bars": [
+        [
+          [
+            "3",
+            4,
+            0,
+            ""
+          ],
+          [
+            "5",
+            4,
+            0,
+            ""
+          ],
+          [
+            "3",
+            4,
+            0,
+            ""
+          ],
+          [
+            "2",
+            4,
+            0,
+            ""
+          ],
+          [
+            "—",
+            4,
+            0,
+            ""
+          ],
+          [
+            "—",
+            4,
+            0,
+            ""
+          ]
+        ]
+      ],
+      "unit": "句",
+      "full": false,
+      "sourceVideoId": "7647504742533319027"
+    }
+  },
+  {
+    "id": 19,
+    "videoId": "7648620958509615049",
+    "title": "高音与八度练习",
+    "drill": "分别吹响低处和高处的两个音，再慢慢做一次八度连接。",
+    "score": {
+      "title": "八度练习",
+      "scope": "整条练习",
+      "time": "03:56",
+      "tip": "每个音单独换气、轻吐。两个音上的数字相同，圆点的位置不同。",
+      "bars": [
+        [
+          [
+            "5",
+            4,
+            -1,
+            ""
+          ],
+          [
+            "5",
+            4,
+            0,
+            ""
+          ],
+          [
+            "5",
+            4,
+            -1,
+            ""
+          ],
+          [
+            "5",
+            4,
+            0,
+            ""
+          ]
+        ],
+        [
+          [
+            "5",
+            4,
+            -1,
+            ""
+          ],
+          [
+            "—",
+            4,
+            0,
+            ""
+          ],
+          [
+            "5",
+            4,
+            0,
+            ""
+          ],
+          [
+            "—",
+            4,
+            0,
+            ""
+          ]
+        ],
+        [
+          [
+            "6",
+            4,
+            -1,
+            ""
+          ],
+          [
+            "6",
+            4,
+            0,
+            ""
+          ],
+          [
+            "6",
+            4,
+            -1,
+            ""
+          ],
+          [
+            "6",
+            4,
+            0,
+            ""
+          ]
+        ],
+        [
+          [
+            "6",
+            4,
+            -1,
+            ""
+          ],
+          [
+            "—",
+            4,
+            0,
+            ""
+          ],
+          [
+            "6",
+            4,
+            0,
+            ""
+          ],
+          [
+            "—",
+            4,
+            0,
+            ""
+          ]
+        ],
+        [
+          [
+            "7",
+            4,
+            -1,
+            ""
+          ],
+          [
+            "7",
+            4,
+            0,
+            ""
+          ],
+          [
+            "7",
+            4,
+            -1,
+            ""
+          ],
+          [
+            "7",
+            4,
+            0,
+            ""
+          ]
+        ],
+        [
+          [
+            "7",
+            4,
+            -1,
+            ""
+          ],
+          [
+            "—",
+            4,
+            0,
+            ""
+          ],
+          [
+            "7",
+            4,
+            0,
+            ""
+          ],
+          [
+            "—",
+            4,
+            0,
+            ""
+          ]
+        ],
+        [
+          [
+            "1",
+            4,
+            0,
+            ""
+          ],
+          [
+            "1",
+            4,
+            1,
+            ""
+          ],
+          [
+            "1",
+            4,
+            0,
+            ""
+          ],
+          [
+            "1",
+            4,
+            1,
+            ""
+          ]
+        ],
+        [
+          [
+            "1",
+            4,
+            0,
+            ""
+          ],
+          [
+            "—",
+            4,
+            0,
+            ""
+          ],
+          [
+            "1",
+            4,
+            1,
+            ""
+          ],
+          [
+            "—",
+            4,
+            0,
+            ""
+          ]
+        ],
+        [
+          [
+            "2",
+            4,
+            0,
+            ""
+          ],
+          [
+            "2",
+            4,
+            1,
+            ""
+          ],
+          [
+            "2",
+            4,
+            0,
+            ""
+          ],
+          [
+            "2",
+            4,
+            1,
+            ""
+          ]
+        ],
+        [
+          [
+            "2",
+            4,
+            0,
+            ""
+          ],
+          [
+            "—",
+            4,
+            0,
+            ""
+          ],
+          [
+            "2",
+            4,
+            1,
+            ""
+          ],
+          [
+            "—",
+            4,
+            0,
+            ""
+          ]
+        ],
+        [
+          [
+            "3",
+            4,
+            0,
+            ""
+          ],
+          [
+            "3",
+            4,
+            1,
+            ""
+          ],
+          [
+            "3",
+            4,
+            0,
+            ""
+          ],
+          [
+            "3",
+            4,
+            1,
+            ""
+          ]
+        ],
+        [
+          [
+            "3",
+            4,
+            0,
+            ""
+          ],
+          [
+            "—",
+            4,
+            0,
+            ""
+          ],
+          [
+            "3",
+            4,
+            1,
+            ""
+          ],
+          [
+            "—",
+            4,
+            0,
+            ""
+          ]
+        ]
+      ],
+      "unit": "小节",
+      "full": true,
+      "sourceVideoId": "7648620958509615049"
+    }
+  },
+  {
+    "id": 20,
+    "videoId": "7649729751099965513",
+    "title": "《大鱼》",
+    "drill": "在原谱上找到一个适合自己的换气点，从换气前一小节练到下一句开头。",
+    "score": {
+      "title": "大鱼",
+      "scope": "开头一小节",
+      "time": "04:24",
+      "tip": "每拍两个音，先把低音 6 连到中音 1。",
+      "bars": [
+        [
+          [
+            "6",
+            2,
+            -1,
+            "连入"
+          ],
+          [
+            "1",
+            2,
+            0,
+            ""
+          ],
+          [
+            "1",
+            2,
+            0,
+            "连入"
+          ],
+          [
+            "2",
+            2,
+            0,
+            ""
+          ],
+          [
+            "2",
+            2,
+            0,
+            "连入"
+          ],
+          [
+            "3",
+            2,
+            0,
+            ""
+          ],
+          [
+            "3",
+            2,
+            0,
+            "连入"
+          ],
+          [
+            "5",
+            2,
+            0,
+            ""
+          ]
+        ]
+      ],
+      "unit": "小节",
+      "full": false,
+      "sourceVideoId": "7649729751099965513"
+    }
+  },
+  {
+    "id": 21,
+    "videoId": "7650839236010397681",
+    "title": "《生生世世爱》",
+    "drill": "听清一个乐句的起音，先跟唱，再用慢速吹出同一句。",
+    "score": {
+      "title": "生生世世爱",
+      "scope": "第三行句尾",
+      "time": "03:25",
+      "tip": "单练第三行末尾的长音 6。听拍保持到句末，再换气。",
+      "bars": [
+        [
+          [
+            "6",
+            4,
+            0,
+            ""
+          ],
+          [
+            "—",
+            4,
+            0,
+            ""
+          ],
+          [
+            "—",
+            4,
+            0,
+            ""
+          ],
+          [
+            "—",
+            4,
+            0,
+            ""
+          ]
+        ]
+      ],
+      "unit": "小节",
+      "full": false,
+      "sourceVideoId": "7650839236010397681"
+    }
+  },
+  {
+    "id": 22,
+    "videoId": "7653797562184582769",
+    "title": "《你是风儿我是沙》",
+    "drill": "跟随作者重发的这一集核对音高，先单练一行，再接下一行。",
+    "score": {
+      "title": "你是风儿我是沙",
+      "scope": "开头一小节 · 修订版",
+      "time": "05:05",
+      "tip": "第 4 拍先空半拍，再把最后两个音均匀放进剩下的半拍。",
+      "bars": [
+        [
+          [
+            "3",
+            2,
+            0,
+            ""
+          ],
+          [
+            "2",
+            2,
+            0,
+            ""
+          ],
+          [
+            "3",
+            2,
+            0,
+            ""
+          ],
+          [
+            "5",
+            2,
+            0,
+            "连入"
+          ],
+          [
+            "5",
+            4,
+            0,
+            ""
+          ],
+          [
+            "0",
+            2,
+            0,
+            ""
+          ],
+          [
+            "3",
+            1,
+            0,
+            ""
+          ],
+          [
+            "2",
+            1,
+            0,
+            ""
+          ]
+        ]
+      ],
+      "unit": "小节",
+      "full": false,
+      "sourceVideoId": "7653797562184582769"
+    }
+  },
+  {
+    "id": 23,
+    "videoId": "7653064995816023473",
+    "title": "五大基本功练习曲",
+    "drill": "分段练五声音阶、附点和后半拍进入，遇到 0 仍继续数拍。",
+    "score": {
+      "title": "五大基本功练习曲",
+      "scope": "末行第一个小节",
+      "time": "02:18",
+      "tip": "第一拍先空半拍，后半拍进音。",
+      "bars": [
+        [
+          [
+            "0",
+            2,
+            0,
+            ""
+          ],
+          [
+            "1",
+            2,
+            0,
+            ""
+          ],
+          [
+            "6",
+            2,
+            -1,
+            ""
+          ],
+          [
+            "1",
+            2,
+            0,
+            ""
+          ],
+          [
+            "2",
+            4,
+            0,
+            ""
+          ],
+          [
+            "—",
+            4,
+            0,
+            ""
+          ]
+        ]
+      ],
+      "unit": "小节",
+      "full": false,
+      "sourceVideoId": "7653064995816023473"
+    }
+  },
+  {
+    "id": 24,
+    "videoId": "7654180729991683722",
+    "title": "《黄种人》",
+    "drill": "分开练吐音和换气，各自吹顺后再试整句。",
+    "score": {
+      "title": "黄种人",
+      "scope": "开头三拍",
+      "time": "03:55",
+      "tip": "短句只取开头三拍。第 1 拍分两个音，后面两个 6 各一拍。",
+      "bars": [
+        [
+          [
+            "3",
+            2,
+            0,
+            "连入"
+          ],
+          [
+            "5",
+            2,
+            0,
+            ""
+          ],
+          [
+            "6",
+            4,
+            0,
+            "换气"
+          ],
+          [
+            "6",
+            4,
+            0,
+            "换气"
+          ]
+        ]
+      ],
+      "unit": "段",
+      "full": false,
+      "sourceVideoId": "7654180729991683722"
+    }
+  },
+  {
+    "id": 25,
+    "videoId": "7655295613118318001",
+    "title": "倚音",
+    "drill": "先听准主音的落点，然后把倚音加入原来的节奏。",
+    "score": {
+      "title": "倚音练习",
+      "scope": "第一行",
+      "time": "02:19",
+      "tip": "小字是倚音。主音跟拍，倚音贴着主音吹。",
+      "bars": [
+        [
+          [
+            "2",
+            4,
+            0,
+            "倚1"
+          ],
+          [
+            "—",
+            4,
+            0,
+            ""
+          ],
+          [
+            "2",
+            4,
+            0,
+            "倚1"
+          ],
+          [
+            "—",
+            4,
+            0,
+            ""
+          ]
+        ],
+        [
+          [
+            "6",
+            4,
+            0,
+            "倚5"
+          ],
+          [
+            "—",
+            4,
+            0,
+            ""
+          ],
+          [
+            "6",
+            4,
+            0,
+            "倚5"
+          ],
+          [
+            "—",
+            4,
+            0,
+            ""
+          ]
+        ],
+        [
+          [
+            "3",
+            4,
+            0,
+            "倚2"
+          ],
+          [
+            "—",
+            4,
+            0,
+            ""
+          ],
+          [
+            "3",
+            4,
+            0,
+            "倚2"
+          ],
+          [
+            "—",
+            4,
+            0,
+            ""
+          ]
+        ]
+      ],
+      "unit": "小节",
+      "full": false,
+      "sourceVideoId": "7655295613118318001"
+    }
+  },
+  {
+    "id": 26,
+    "videoId": "7656352625419785563",
+    "title": "《星月神话》",
+    "drill": "听一遍句尾的长音，再从前一拍接入，数满拍子后换气。",
+    "score": {
+      "title": "星月神话",
+      "scope": "开头一小节",
+      "time": "03:53",
+      "tip": "先跟主音找拍点，再依视频把小字倚音加回来。",
+      "bars": [
+        [
+          [
+            "3",
+            4,
+            0,
+            "倚2"
+          ],
+          [
+            "2",
+            2,
+            0,
+            ""
+          ],
+          [
+            "1",
+            2,
+            0,
+            ""
+          ],
+          [
+            "2",
+            4,
+            0,
+            "倚1"
+          ],
+          [
+            "1",
+            2,
+            0,
+            ""
+          ],
+          [
+            "7",
+            2,
+            -1,
+            ""
+          ]
+        ]
+      ],
+      "unit": "小节",
+      "full": false,
+      "sourceVideoId": "7656352625419785563"
+    }
+  },
+  {
+    "id": 27,
+    "videoId": "7657521893490650790",
+    "title": "《若梦》",
+    "drill": "先选两小节反复跟唱，确认句子的进拍位置，再回到竹笛上练。",
+    "score": {
+      "title": "若梦",
+      "scope": "第一行第二小节",
+      "time": "02:46",
+      "tip": "先慢练 2 到 6 的连接，再把长音吹到句尾。",
+      "bars": [
+        [
+          [
+            "2",
+            2,
+            0,
+            ""
+          ],
+          [
+            "6",
+            2,
+            0,
+            "倚5"
+          ],
+          [
+            "6",
+            4,
+            0,
+            ""
+          ],
+          [
+            "—",
+            4,
+            0,
+            ""
+          ],
+          [
+            "—",
+            4,
+            0,
+            ""
+          ]
+        ]
+      ],
+      "unit": "小节",
+      "full": false,
+      "sourceVideoId": "7657521893490650790"
+    }
+  },
+  {
+    "id": 28,
+    "videoId": "7658592446825227953",
+    "title": "竹笛常用技巧",
+    "drill": "先吹出主旋律，然后选视频里的一种技巧加入同一个乐句。",
+    "score": {
+      "title": "叠音示范",
+      "scope": "两音示范",
+      "time": "02:46",
+      "tip": "老师用 1、2 示范叠音。到 2 前快速带过 3，主音仍落在拍上。",
+      "bars": [
+        [
+          [
+            "1",
+            4,
+            0,
+            ""
+          ],
+          [
+            "2",
+            4,
+            0,
+            "叠3"
+          ]
+        ]
+      ],
+      "unit": "段",
+      "full": false,
+      "sourceVideoId": "7658592446825227953"
+    }
+  },
+  {
+    "id": 29,
+    "videoId": "7659734655054922122",
+    "title": "《荒》上集",
+    "drill": "从上集挑一个慢速乐句，先定下主音，再练装饰和音头。",
+    "score": {
+      "title": "荒 · 上集",
+      "scope": "开头弱起两拍",
+      "time": "02:32",
+      "tip": "第一拍先休止半拍。听到拍点，稍等一下再进 1。",
+      "bars": [
+        [
+          [
+            "0",
+            2,
+            0,
+            ""
+          ],
+          [
+            "1",
+            2,
+            0,
+            ""
+          ],
+          [
+            "7",
+            2,
+            -1,
+            ""
+          ],
+          [
+            "1",
+            2,
+            0,
+            ""
+          ]
+        ]
+      ],
+      "unit": "段",
+      "full": false,
+      "sourceVideoId": "7659734655054922122"
+    }
+  },
+  {
+    "id": 30,
+    "videoId": "7660846054376241649",
+    "title": "《荒》下集",
+    "drill": "跟下集示范练第二段，在两句相接处多重复一次。",
+    "score": {
+      "title": "荒 · 下集",
+      "scope": "第二段开头一小节",
+      "time": "03:13",
+      "tip": "从下集第二段起练。先吹稳八个主音，再对照视频加倚音。",
+      "bars": [
+        [
+          [
+            "6",
+            2,
+            -1,
+            "倚5"
+          ],
+          [
+            "3",
+            2,
+            0,
+            "倚2"
+          ],
+          [
+            "2",
+            2,
+            0,
+            ""
+          ],
+          [
+            "1",
+            2,
+            0,
+            ""
+          ],
+          [
+            "7",
+            2,
+            -1,
+            "倚6"
+          ],
+          [
+            "6",
+            2,
+            -1,
+            ""
+          ],
+          [
+            "6",
+            2,
+            -1,
+            ""
+          ],
+          [
+            "5",
+            2,
+            -1,
+            ""
+          ]
+        ]
+      ],
+      "unit": "小节",
+      "full": false,
+      "sourceVideoId": "7660846054376241649"
+    }
+  }
+];
+const stores={bili:'zhupai.lesson-progress.v1',dy:'zhupai.douyin30-progress.v1'};
+const groups={bili:chapters,dy:[[1,10,'吹响、持笛与单吐'],[11,20,'音阶与曲目'],[21,30,'基本功与技巧']]};
+const courses={bili:lessons,dy:douyinLessons};
+const progress={bili:{current:1,completed:new Set()},dy:{current:1,completed:new Set()}};
+let courseId='bili';
+function getProgress(id){const p=progress[id];return {current:p.current,completed:[...p.completed]};}
+function readProgress(id,value){
+  if(!value||!Number.isInteger(value.current)||!courses[id][value.current-1])return;
+  progress[id].current=value.current;
+  progress[id].completed=new Set((Array.isArray(value.completed)?value.completed:[]).filter(n=>Number.isInteger(n)&&n>0&&n<=courses[id].length));
+}
+function saveProgress(){
+  try{localStorage.setItem(stores[courseId],JSON.stringify(getProgress(courseId)));localStorage.setItem('zhupai.active-course',courseId);}catch{}
+  save();
+}
+function toggleCatalog(open){
+  el('catalog').hidden=!open;el('directory').setAttribute('aria-expanded',String(open));el('directory').textContent=open?'收起目录':'课程目录';
+}
+function fillChapter(i){
+  const [a,b]=groups[courseId][i],p=progress[courseId],isDy=courseId==='dy';
+  el('entries').replaceChildren(...courses[courseId].slice(a-1,b).map(lesson=>{
+    const item=document.createElement('button');item.type='button';
+    item.textContent=`${lesson.id}. ${lesson.title}${isDy&&lesson.score?'　♫':''}${p.completed.has(lesson.id)?'　✓':''}`;
+    if(lesson.id===p.current)item.setAttribute('aria-current','step');
+    item.onclick=()=>selectLesson(lesson.id);return item;
+  }));
+}
+function showLesson(id){
+  const p=progress[courseId],list=courses[courseId],lesson=list[id-1],isDy=courseId==='dy';
+  p.current=id;
+  const group=groups[courseId].findIndex(([a,b])=>a<=id&&id<=b);
+  el('chapter').value=String(group);fillChapter(group);
+  el('lesson-num').textContent=isDy?`第 ${id} 天`:`第 ${id} 课 · ${lesson.duration}`;
+  el('done-count').textContent=`已完成 ${p.completed.size} / ${list.length}`;
+  el('lesson-title').textContent=lesson.title;el('done').checked=p.completed.has(id);
+  el('original').href=isDy?`https://www.douyin.com/video/${lesson.videoId}`:`${courseURL}?p=${id}`;
+  el('original').setAttribute('aria-label',`打开${isDy?'抖音':'哔哩哔哩'}第 ${id} 集：${lesson.title}`);
+  const hasSheet=isDy&&!!lesson.score;
+  el('watch').textContent=isDy?(id===9?'听老师从四个短音转到长音，留意声音有没有在第四拍前变弱。':lesson.drill):lesson.watch;
+  el('drillheading').textContent=hasSheet?'本课练习谱':'竹拍配套练习';
+  const drills={1:'对镜试吹，找到能稳定出声的角度后再重复三次。',2:'放下再拿起笛子，检查拇指支撑与手腕。',3:'对照视频逐个按孔，再从 1 换到 2、3。',4:'对照低音指法，逐个检查指孔是否盖严。',5:'贴好笛膜后试吹同一个音，比较调整前后的声音。',7:'针对一个问题做调整，再试吹同一个音。',8:'跟老师做一次呼吸，用舒适的气量吹一个长音。',11:'先看老师的指法图，交替试吹中音 4、5。',14:'打开节拍器，任选一个舒适音，数拍吹长音。'};
+  el('drill').textContent=hasSheet?lesson.score.tip:isDy?drills[id]:lesson.drill;
+  el('check').textContent=isDy?(hasSheet?'再关掉起音提示慢吹一遍。进音、换音和句尾能落回相同的拍点吗？':'移开视频，自己再做一遍本课动作，再回看老师的示范。'):lesson.check;
+  el('excerpt').hidden=!hasSheet;
+  el('excerpt').textContent=hasSheet?`${lesson.score.scope} · 原片约 ${lesson.score.time} · ${lesson.score.bars.length} ${lesson.score.unit}`:'';
+  const freeTempo=isDy?([3,4,8,11,14].includes(id)?60:0):lesson.tempo;
+  el('to-drill').hidden=!hasSheet&&!freeTempo;
+  el('to-drill').textContent=hasSheet?`跟谱练习 · ${lesson.score.scope}`:`按 ${freeTempo} BPM 练习`;
+  el('previous').disabled=id===1;el('next').disabled=id===list.length;
+}
+function chooseCourse(id,persist=true){
+  courseId=id;const isDy=id==='dy';
+  all('[data-course]').forEach(btn=>btn.setAttribute('aria-pressed',String(btn.dataset.course===id)));
+  el('series').textContent=isDy?'30 天从零学笛子':'从零开始学竹笛';
+  el('author').textContent=isDy?'牧野笛 · 30天从0-1学笛子':'新爱琴出品 · 杜子华主讲';
+  el('chapter').replaceChildren(...groups[id].map(([a,b,name],i)=>new Option(`${a}–${b}　${name}`,String(i))));
+  toggleCatalog(false);showLesson(progress[id].current);if(persist)saveProgress();
+}
+function selectLesson(id){showLesson(id);q('[data-page="lessons"]').scrollTop=0;toggleCatalog(false);saveProgress();}
+all('[data-course]').forEach(btn=>btn.onclick=()=>chooseCourse(btn.dataset.course));
+el('chapter').onchange=()=>fillChapter(Number(el('chapter').value));el('directory').onclick=()=>toggleCatalog(el('catalog').hidden);
+el('previous').onclick=()=>selectLesson(progress[courseId].current-1);el('next').onclick=()=>selectLesson(progress[courseId].current+1);
+el('done').onchange=()=>{
+  const p=progress[courseId];if(el('done').checked)p.completed.add(p.current);else p.completed.delete(p.current);
+  showLesson(p.current);saveProgress();
+};
+el('to-drill').onclick=()=>{
+  const id=progress[courseId].current,lesson=courses[courseId][id-1];
+  if(courseId==='dy'&&lesson.score){
+    loadScore(lesson.score,id);setSpeed(60);el('count').checked=true;el('sound').value='beat';navigate('score');
+  }else{
+    navigate('free');setSpeed(lesson.tempo||60);el('meter').value='4/4';el('div').value=String(lesson.subdiv||1);el('count').checked=true;
+    el('backlesson').hidden=false;el('backlesson').textContent=`‹ 返回${courseId==='dy'?`抖音第 ${id} 天`:`第 ${id} 课`}`;
+    q('[data-page="free"] h2').textContent='本课跟拍';q('[data-page="free"] .sub').textContent=lesson.drill;idle();
+  }
+};
+el('backlesson').onclick=()=>navigate('lessons');
+el('backscore').onclick=()=>{if(scoreDay){chooseCourse('dy',false);selectLesson(scoreDay);}navigate('lessons');};
+try{
+  for(const id of ['bili','dy'])readProgress(id,JSON.parse(localStorage.getItem(stores[id])));
+  if(localStorage.getItem('zhupai.active-course')==='dy')courseId='dy';
+}catch{}
+const linkedDay=/^#douyin\/(\d{1,2})$/.exec(location.hash);
+if(location.hash==='#douyin'||(linkedDay&&courses.dy[Number(linkedDay[1])-1])){courseId='dy';if(linkedDay)progress.dy.current=Number(linkedDay[1]);}
+chooseCourse(courseId,false);loadScore(originalScore);
+
+navigate((linkedDay||['#lessons','#douyin'].includes(location.hash))?'lessons':'score');restore(window.openai?.widgetState);
+})();
+</script>
+</body></html>

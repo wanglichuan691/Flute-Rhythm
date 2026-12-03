@@ -1,0 +1,13 @@
+plugins { id 'com.android.application' }
+
+android {
+    namespace 'cn.tempo.practice'
+    compileSdk 35
+    defaultConfig {
+        applicationId 'cn.tempo.practice'
+        minSdk 29
+        targetSdk 35
+        versionCode 8
+        versionName '2.6'
+    }
+}
