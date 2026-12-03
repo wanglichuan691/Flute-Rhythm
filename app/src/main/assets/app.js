@@ -12,10 +12,10 @@ const originalScore = {title:'长音与换气', unit:'小节', bars:originalBars
 let score=originalScore, bars=score.bars, scoreDay=null, offsets=[];
 let page='score',startBar=0, tempo=72, running=false, timer=0, index=0, nextTime=0, session=0, context, targetBar=0, selectedImport='photo', waitTimers=new Set(), activeNodes=new Set();
 // Keep these preferences independent of each course's tempo and saved progress.
-const prefs = {voice:'bamboo', backing:'off', volume:75, vibrate:false, theme:'system', highlight:'note',follow:true,large:false};
+const prefs = {voice:'bamboo', backing:'off', volume:75, beatVolume:65, fluteVolume:85, register:'standard', vibrate:false, theme:'system', highlight:'note',follow:true,large:false};
 const sampleCache = new Map();
 const buffers = new Map();
-let masterGain, previewing = false;
+let masterGain, beatGain, fluteGain, fluteVoice, melody, previewing = false;
 function applyPalette() {
   root.dataset.theme = prefs.theme;
   root.dataset.highlight = prefs.highlight;
@@ -26,6 +26,7 @@ function applyPalette() {
 function setGain() {
   el('volume-label').textContent = prefs.volume + '%';
   if (masterGain) masterGain.gain.setTargetAtTime((prefs.volume/100)**1.5, context.currentTime, .012);
+  for(const [id,key,bus] of [['beat-volume','beatVolume',beatGain],['flute-volume','fluteVolume',fluteGain]]){el(id+'-label').textContent=prefs[key]+'%';if(bus)bus.gain.setTargetAtTime((prefs[key]/100)**1.5,context.currentTime,.012);}
 }
 function savePreferences() {
   try { localStorage.setItem('wlc.preferences.v1', JSON.stringify(prefs)); } catch (_) {}
@@ -45,6 +46,9 @@ function bindPreferences() {
   if (Number.isFinite(stored.volume)) prefs.volume = Math.max(0, Math.min(100, stored.volume));
   el('volume').value = prefs.volume;
   el('volume').oninput = () => { prefs.volume = Number(el('volume').value); setGain(); savePreferences(); };
+  for(const [id,key] of [['beat-volume','beatVolume'],['flute-volume','fluteVolume']]){if(Number.isFinite(stored[key]))prefs[key]=Math.max(0,Math.min(100,stored[key]));el(id).value=prefs[key];el(id).oninput=()=>{prefs[key]=Number(el(id).value);setGain();savePreferences();};}
+  prefs.register=stored.register==='lower'?'lower':'standard';el('register').value=prefs.register;el('register').onchange=()=>{stop();prefs.register=el('register').value;savePreferences();melody=FluteAudio.compile(score,prefs.register);melodyDescription();};
+  el('listen-flute').onclick=previewFlute;
   const supportsVibration = PracticeDevice.hasMotor();
   el('vibration-note').hidden = supportsVibration;
   el('vibrate').disabled = !supportsVibration;
@@ -60,7 +64,7 @@ function bindPreferences() {
   el('settings').onclick = () => openPreferences(el('preferences').hidden);
   el('listen').onclick = preview;
   matchMedia('(prefers-color-scheme:dark)').addListener(applyPalette);
-  applyPalette(); setGain();
+  applyPalette(); setGain(); melodyDescription();
 }
 function openPreferences(open) {
   stop();
@@ -84,17 +88,17 @@ function loadSample(id) {
 async function prepareSound(withBacking) {
   if (!context) {
     context = new (window.AudioContext || window.webkitAudioContext)();
-    masterGain = context.createGain(); masterGain.connect(context.destination); setGain();
+    masterGain = context.createGain(); masterGain.connect(context.destination);beatGain=context.createGain();beatGain.connect(masterGain);fluteGain=context.createGain();fluteGain.connect(masterGain);setGain();
   }
   const needed = [prefs.voice+'-0', prefs.voice+'-1'];
   if (withBacking && prefs.backing !== 'off') for (let i=0; i<8; ++i) needed.push(prefs.backing+'-'+i);
   await Promise.all([context.resume(), ...needed.map(loadSample)]);
 }
-function sample(id, at, volume) {
+function sample(id, at, volume, bus=masterGain) {
   const source = context.createBufferSource();
   source.buffer = buffers.get(id);
   const gain = context.createGain(); gain.gain.value = volume;
-  source.connect(gain); gain.connect(masterGain);
+  source.connect(gain); gain.connect(bus);
   activeNodes.add(source);
   source.onended = () => { activeNodes.delete(source); source.disconnect(); gain.disconnect(); };
   source.start(at);
@@ -119,10 +123,27 @@ async function preview() {
   } catch (_) { if (token === session) { stop(); el('listen-status').textContent='试听失败，请重试。'; } }
 }
 
+function melodyDescription(){
+  el('melody-note').textContent=score.beatOnly?'这份谱仅有原图，需先校订数字音符才能播放旋律。':score.kind==='xml'?'合成笛音 · 按 MusicXML 的实际音高播放，不随数字谱音区设置移调。':`合成笛音 · 1=${prefs.register==='lower'?'F4（低八度试听）':'F5，低音 5=C5'} · 数字谱统一按 1=F 练习。`;
+}
+async function previewFlute(){
+  if(previewing){stop();return;}
+  if(!PracticeDevice.acquire()){el('listen-status').textContent='无法取得音频焦点，请稍后再试。';return;}
+  const token=++session;previewing=true;el('listen-flute').textContent='停止音阶试听';el('listen-status').textContent='低音 5、6、7 → 1–7 → 高音 1、2、3';
+  try{
+    await prepareSound(false);if(token!==session)return;
+    fluteVoice=FluteAudio.createVoice(context,fluteGain);
+    const notes=[[5,-1],[6,-1],[7,-1],...[1,2,3,4,5,6,7].map(n=>[n,0]),[1,1],[2,1],[3,1]];
+    const at=context.currentTime+.06;
+    notes.forEach(([n,oct],i)=>fluteVoice.render({midi:FluteAudio.pitch({},[String(n),4,oct],prefs.register),attack:true,release:true},at+i*.38,.38));
+    after(at+notes.length*.38,()=>{stop();el('listen-status').textContent='音阶试听完成 · 合成音色';});
+  }catch(_){if(token===session){stop();el('listen-status').textContent='笛音加载失败，请重试。';}}
+}
+
 function save(){try{localStorage.setItem('practice.settings.v2',JSON.stringify({tempo,meter:el('meter').value,count:el('count').checked,sound:el('sound').value,div:el('div').value,preset:currentPreset}));}catch(e){}}
 function restoreSettings(){let o={};try{o=JSON.parse(localStorage.getItem('practice.settings.v2'))||{};}catch(e){}
  setSpeed(o.tempo||PracticeDevice.previousTempo());const meter=o.meter||(PracticeDevice.previousMeter()+'/4');if(['2/4','3/4','4/4'].includes(meter))el('meter').value=meter;
- el('count').checked=o.count!==false;el('sound').value=o.sound==='notes'?'notes':'beat';el('div').value=o.div==='2'?'2':'1';currentPreset=Object.hasOwnProperty.call(presets,o.preset)?o.preset:'long';applyPresetCopy();setSpeed(tempo);idle();}
+ el('count').checked=o.count!==false;el('sound').value=['notes','melody','beat'].includes(o.sound)?o.sound:'notes';el('div').value=o.div==='2'?'2':'1';currentPreset=Object.hasOwnProperty.call(presets,o.preset)?o.preset:'long';applyPresetCopy();setSpeed(tempo);idle();}
 function setSpeed(value){tempo=Math.min(300,Math.max(30,Math.round(value)));for(const id of ['val','freeval','source-tempo'])el(id).textContent=tempo;for(const id of ['speed','freespeed','source-speed'])el(id).value=tempo;all('[data-preset]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.preset===currentPreset&&tempo===presets[currentPreset].bpm&&el('div').value===presets[currentPreset].div)));}
 function loopBounds(){
   const last=bars.length-1;
@@ -139,6 +160,7 @@ function loadScore(next,day=null){
   localOrigin=null;
   score=next;bars=score.bars;scoreDay=day;offsets=[0];startBar=targetBar=0;
   for(const row of bars)offsets.push(offsets[offsets.length-1]+row.reduce((sum,note)=>sum+note[1],0));
+  melody=FluteAudio.compile(score,prefs.register);melodyDescription();
   const options=[new Option('全谱一遍','all'),new Option('全谱循环','repeat')];
   if(next===originalScore) options.push(new Option('第 2～3 小节','mid'),new Option('第 4 小节','end'));
   if(bars.length>1)options.push(new Option('自选范围','custom'));
@@ -149,7 +171,7 @@ function loadScore(next,day=null){
   q('[data-page="score"] h2').textContent=score.title;
   q('[data-page="score"] .sub').textContent=day?`牧野笛 · 第 ${day} 天 · ${score.scope} · ${bars.length} ${score.unit}`:`${score.keyLabel||'1=F'} · ${bars.length} ${score.unit}`;
   el('scorenote').hidden=!day;el('scorenote').textContent=day?`原片约 ${score.time} · ${score.meterLabel||'4/4 拍'}。${score.tip}`:'';
-  el('legend').textContent=day?'0 休止　— 延长　下划线 减时　上下点 八度。起音提示按 1=F 练习。':'0 休止　　— 延长一拍　　下划线 半拍';
+  el('legend').textContent=day?'0 休止　— 延长　下划线 减时　上下点 八度。数字谱按 1=F 练习，音区可在设置中调整。':'0 休止　　— 延长一拍　　下划线 半拍';
   el('bars').classList.toggle('studyscore',!!day);
   el('bars').classList.toggle('dense',bars.some(b=>b.length>5));
   el('bars').classList.toggle('annotated',bars.some(b=>b.some(note=>note[3])));
@@ -159,7 +181,7 @@ function loadScore(next,day=null){
   el('scrollhint').hidden=bars.length<=4;
   el('sound').disabled=!!score.beatOnly;el('sheetlabel').textContent=score.beatOnly?'基本拍拍数':'练习简谱';
   if(score.kind){el('bars').classList.add('studyscore');q('[data-page="score"] .sub').textContent=`${score.partName||'我的纸谱'} · ${score.meters[0]}/4 · ${bars.length} 小节`;
-    el('legend').textContent=score.beatOnly?'看上方原谱，跟下方拍点进音。':score.kind==='xml'?'1=C 记谱，参考音按导入音高播放。0 休止，— 延长。':'1=F 练习。0 休止，— 延长。';}
+    el('legend').textContent=score.beatOnly?'看上方原谱，跟下方拍点进音。':score.kind==='xml'?'1=C 记谱，笛音按导入音高播放。0 休止，— 延长。':'1=F 练习。0 休止，— 延长。';}
   el('bars').scrollTop=0;el('jump').replaceChildren(...bars.map((_,i)=>new Option(describeRow(i),String(i))));el('jump').value='0';el('score-total').textContent=`共 ${bars.length} ${score.unit} · ${(offsets[offsets.length-1]/4)} 拍`;el('copy-score').hidden=!score.builtin;el('score-origin').textContent=score.sourceNote||'';el('score-origin').hidden=!score.sourceNote;renderBars();idle();
 }
 for(const name of ['from','until'])el(name).onchange=()=>{
@@ -193,7 +215,7 @@ function paintBars(active=-1){
 }
 function idle(){el('jump').value=String(startBar);paintBars();dots(-1);el('pos').textContent='从'+describeRow(startBar)+'开始';el('freepos').textContent='准备就绪';el('source-beat').textContent='准备就绪';el('play').textContent=page==='source'?'▶　看原谱打拍':page==='free'?'▶　开始练拍':'▶　开始跟谱';}
 
-function stop(){finishSession();q('.phone').classList.remove('playing');if(running || previewing)PracticeDevice.release();previewing=false;el('listen').textContent='试听节拍与伴奏';session++;running=false;clearInterval(timer);waitTimers.forEach(clearTimeout);waitTimers.clear();for(const oscillator of activeNodes){try{oscillator.stop();}catch{}}activeNodes.clear();targetBar=startBar;idle();}
+function stop(){if(fluteVoice){fluteVoice.stop();fluteVoice=null;}el('listen-flute').textContent='试听 F 调音阶';finishSession();q('.phone').classList.remove('playing');if(running || previewing)PracticeDevice.release();previewing=false;el('listen').textContent='试听节拍与伴奏';session++;running=false;clearInterval(timer);waitTimers.forEach(clearTimeout);waitTimers.clear();for(const oscillator of activeNodes){try{oscillator.stop();}catch{}}activeNodes.clear();targetBar=startBar;idle();}
 let drawerOpen=false;
 function closeDrawer(){drawerOpen=false;el('drawer').hidden=true;el('menu').setAttribute('aria-expanded','false');}
 function openDrawer(){drawerOpen=true;el('drawer').hidden=false;el('menu').setAttribute('aria-expanded','true');el('drawer-name').textContent=LocalPractice.name();}
@@ -214,10 +236,9 @@ function navigate(p){stop();setFocus(false);closeDrawer();if(p==='settings'){ope
  el('backlesson').hidden=true;
  applyPresetCopy();all('[data-page]').forEach(s=>s.hidden=s.dataset.page!==p);all('[data-nav]').forEach(b=>{if(b.dataset.nav===(p==='review'?'library':p))b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');});q('.transport').hidden=!['free','score','source'].includes(p);el('notice').textContent='';idle();}
 function after(time,callback){const id=setTimeout(()=>{waitTimers.delete(id);callback();},Math.max(0,(time-context.currentTime)*1000));waitTimers.add(id);}
-function tone(time,hz,length,level,type='sine'){const osc=context.createOscillator(),gain=context.createGain();osc.frequency.value=hz;osc.type=type;gain.gain.setValueAtTime(.0001,time);gain.gain.exponentialRampToValueAtTime(level,time+.003);gain.gain.exponentialRampToValueAtTime(.0001,time+length);osc.connect(gain).connect(masterGain);osc.onended=()=>{activeNodes.delete(osc);osc.disconnect();gain.disconnect();};activeNodes.add(osc);osc.start(time);osc.stop(time+length+.003);}
-const intervals=[0,0,2,4,5,7,9,11];
-function beatClick(time,strong){
-  sample(prefs.voice+'-'+(strong?0:1),time,strong?.85:.62);
+function tone(time,hz,length,level,type='sine'){const osc=context.createOscillator(),gain=context.createGain();osc.frequency.value=hz;osc.type=type;gain.gain.setValueAtTime(.0001,time);gain.gain.exponentialRampToValueAtTime(level,time+.003);gain.gain.exponentialRampToValueAtTime(.0001,time+length);osc.connect(gain).connect(beatGain);osc.onended=()=>{activeNodes.delete(osc);osc.disconnect();gain.disconnect();};activeNodes.add(osc);osc.start(time);osc.stop(time+length+.003);}
+function beatClick(time,strong,audible=true){
+  if(audible)sample(prefs.voice+'-'+(strong?0:1),time,strong?.85:.62,beatGain);
   after(time,()=>{if(prefs.vibrate && (running || previewing))PracticeDevice.beatPulse(strong);});
 }
 function scheduleTick(n,time){
@@ -236,20 +257,18 @@ function scheduleTick(n,time){
     return true;
   }
   const [a,b]=loopBounds();
+  let boundary=n===offsets[startBar];
   if(n>=offsets[b+1]){
     if(el('loop').value==='all'){
       clearInterval(timer);after(time,()=>{stop();el('notice').textContent='本遍练习结束';});return false;
     }
-    index=offsets[a];n=index;
+    index=offsets[a];n=index;boundary=true;
   }
   const row=offsets.findIndex((end,i)=>i>0&&n<end)-1,local=n-offsets[row],shifted=local+(score.beatOffsets?score.beatOffsets[row]:0),beat=Math.floor(shifted/4);
   const weakPickup=!!score.pickupTicks&&row===0;
-  if(shifted%4===0)beatClick(time,beat===0&&!weakPickup);
+  if(shifted%4===0)beatClick(time,beat===0&&!weakPickup,score.beatOnly||el('sound').value!=='melody');
   let onset=0;const active=bars[row].findIndex(([,d])=>{if(local<onset+d)return true;onset+=d;return false;});
-  if(local===onset){
-    const [v,,oct,,midi]=bars[row][active];
-    if(!score.beatOnly&&el('sound').value==='notes'&&v!=='0'&&v!=='—'&&(!FluteNotation.tiedFromPrevious(score,row,active)||n===offsets[startBar]||n===offsets[a]))tone(time,Number.isFinite(midi)?440*2**((midi-69)/12):349.228*2**(oct+intervals[Number(v)]/12),.10,.20,'triangle');
-  }
+  if(fluteVoice)fluteVoice.render(melody.frames[Math.round(n*2)],time,7.5/tempo,boundary,n+.5>=offsets[b+1]);
   if(shifted%4===0||local===onset)after(time,()=>{targetBar=row;el('jump').value=String(row);paintBars(active);el('pos').textContent=`${describeRow(row)} · 第 ${beat+1} 拍`;});
   return true;
 }
@@ -257,6 +276,7 @@ async function play(){
   if(running){stop();return;}if(!PracticeDevice.acquire()){el('notice').textContent='无法取得音频焦点，请稍后再试。';return;}running=true;sessionBeginQueued=false;el('session-time').textContent='本次 0:00';const id=++session;el('play').textContent='■　停止';el('notice').textContent='';
   try{
     await prepareSound(page==='free');if(id!==session)return;
+    if(page==='score'&&!score.beatOnly&&el('sound').value!=='beat'){melody=FluteAudio.compile(score,prefs.register);fluteVoice=FluteAudio.createVoice(context,fluteGain);}
     q('.phone').classList.add('playing');if(page==='free')q('[data-page="free"]').scrollTop=0;
     if(page==='score'&&!score.beatOnly){
       const pane=q('[data-page="score"]'),sheet=pane.querySelector('.sheet');
@@ -284,14 +304,14 @@ el('record-clear').onclick=()=>{if(!LocalPractice.events().length&&!LocalPractic
 el('edit-back').onclick=()=>navigate('library');
 el('open').onclick=()=>{loadScore(originalScore);navigate('score');};el('back').onclick=()=>{const origin=pendingImport&&pendingImport.origin;pendingImport=null;navigate(origin?'lessons':'library');};el('play').onclick=play;
 for(const id of ['speed','freespeed','source-speed']){el(id).oninput=e=>setSpeed(+e.target.value);el(id).onchange=save;}all('[data-step]').forEach(b=>b.onclick=()=>{setSpeed(tempo+Number(b.dataset.step));save();});
-el('loop').onchange=()=>{stop();el('range').hidden=el('loop').value!=='custom';startBar=targetBar=loopBounds()[0];idle();save();};el('meter').onchange=()=>{stop();save();};el('div').onchange=save;el('sound').onchange=save;el('count').onchange=()=>{el('source-count').checked=el('count').checked;save();};
+el('loop').onchange=()=>{stop();el('range').hidden=el('loop').value!=='custom';startBar=targetBar=loopBounds()[0];idle();save();};el('meter').onchange=()=>{stop();save();};el('div').onchange=save;el('sound').onchange=()=>{stop();save();};el('count').onchange=()=>{el('source-count').checked=el('count').checked;save();};
 let pendingImport=null, importOrigin=null, localOrigin=null, lessonSheets=[];
 function importMessage(msg){el('import-message').textContent=msg;}
 function editorMessage(msg){el('editor-message').textContent=msg;}
 function openLocal(item,origin=null){
   loadScore(item,item.courseDay||null);const remembered=LocalPractice.scoreMeta(item.id);setSpeed(remembered.tempo||item.bpm||72);startBar=targetBar=Math.max(0,Math.min(bars.length-1,Number(remembered.bar)||0));navigate('score');
   LocalPractice.setScoreMeta(item.id,{opened:Date.now()});LocalPractice.lastScore(item.id);renderDashboard();
-  if(item.beatOnly)el('sound').value='beat';
+
   localOrigin=origin;if(origin){el('backscore').hidden=false;el('backscore').textContent='‹ 返回'+(origin.course==='dy'?'抖音第 '+origin.lesson+' 天':'B站第 '+origin.lesson+' 课');}idle();
 }
 let editingItem=null;
@@ -1670,7 +1690,7 @@ function showLesson(id){
   el('drillheading').textContent=hasSheet?'本课练习谱':'配套练习';
   const drills={1:'对镜试吹，找到能稳定出声的角度后再重复三次。',2:'放下再拿起笛子，检查拇指支撑与手腕。',3:'对照视频逐个按孔，再从 1 换到 2、3。',4:'对照低音指法，逐个检查指孔是否盖严。',5:'贴好笛膜后试吹同一个音，比较调整前后的声音。',7:'针对一个问题做调整，再试吹同一个音。',8:'跟老师做一次呼吸，用舒适的气量吹一个长音。',11:'先看老师的指法图，交替试吹中音 4、5。',14:'打开节拍器，任选一个舒适音，数拍吹长音。'};
   el('drill').textContent=hasSheet?lesson.score.tip:isDy?drills[id]:lesson.drill;
-  el('check').textContent=isDy?(hasSheet?'再关掉起音提示慢吹一遍。进音、换音和句尾能落回相同的拍点吗？':'移开视频，自己再做一遍本课动作，再回看老师的示范。'):lesson.check;
+  el('check').textContent=isDy?(hasSheet?'再切到只听节拍慢吹一遍。进音、换音和句尾能落回相同的拍点吗？':'移开视频，自己再做一遍本课动作，再回看老师的示范。'):lesson.check;
   el('excerpt').hidden=!hasSheet;
   el('excerpt').textContent=hasSheet?`${lesson.score.scope} · 原片约 ${lesson.score.time} · ${lesson.score.bars.length} ${lesson.score.unit}`:'';
   const freeTempo=isDy?([3,4,8,11,14].includes(id)?60:0):lesson.tempo;
@@ -1698,7 +1718,7 @@ el('done').onchange=()=>{
 el('to-drill').onclick=()=>{
   const id=progress[courseId].current,lesson=courses[courseId][id-1];
   if(courseId==='dy'&&lesson.score){
-    openLocal(lesson.score,{course:'dy',lesson:id});setSpeed(60);el('count').checked=true;el('sound').value='beat';navigate('score');
+    openLocal(lesson.score,{course:'dy',lesson:id});setSpeed(60);el('count').checked=true;navigate('score');
   }else{
     navigate('free');setSpeed(lesson.tempo||60);el('meter').value='4/4';el('div').value=String(lesson.subdiv||1);el('count').checked=true;
     el('backlesson').hidden=false;el('backlesson').textContent=`‹ 返回${courseId==='dy'?`抖音第 ${id} 天`:`第 ${id} 课`}`;

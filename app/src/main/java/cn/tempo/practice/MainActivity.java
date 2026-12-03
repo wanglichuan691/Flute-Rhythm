@@ -78,7 +78,7 @@ public final class MainActivity extends Activity {
         web.setWebViewClient(new WebViewClient(){
             @Override public WebResourceResponse shouldInterceptRequest(WebView view,WebResourceRequest req){
                 Uri u=req.getUrl();String path=u.getPath();
-                if("https".equals(u.getScheme())&&HOST.equals(u.getAuthority())&&path!=null&&(path.matches("/audio/(bamboo|block|drum)-[01]\\.wav") || path.matches("/audio/(spring|evening)-[0-7]\\.wav") || path.matches("/scores/bili-[0-9]{3}-[0-9]{2}\\.jpg") || path.matches("/scores/dy-[0-9]{2}\\.jpg") || path.matches("/(notation\\.js|course-scores\\.js|course-sources\\.js|index\\.html|app\\.js|library\\.js|numbered-reader\\.js|profile-store\\.js|score-editor\\.js|app\\.css|icon\\.svg|launch_cover\\.jpg)"))){
+                if("https".equals(u.getScheme())&&HOST.equals(u.getAuthority())&&path!=null&&(path.matches("/audio/(bamboo|block|drum)-[01]\\.wav") || path.matches("/audio/(spring|evening)-[0-7]\\.wav") || path.matches("/scores/bili-[0-9]{3}-[0-9]{2}\\.jpg") || path.matches("/scores/dy-[0-9]{2}\\.jpg") || path.matches("/(flute-audio\\.js|notation\\.js|course-scores\\.js|course-sources\\.js|index\\.html|app\\.js|library\\.js|numbered-reader\\.js|profile-store\\.js|score-editor\\.js|app\\.css|icon\\.svg|launch_cover\\.jpg)"))){
                     String mime=path.endsWith(".wav")?"audio/wav":path.endsWith(".js")?"application/javascript":path.endsWith(".css")?"text/css":path.endsWith(".svg")?"image/svg+xml":path.endsWith(".jpg")?"image/jpeg":"text/html";
                     try{return new WebResourceResponse(mime,path.endsWith(".wav")?null:"UTF-8",getAssets().open(path.substring(1)));}catch(IOException ignored){}
                 }

@@ -10,7 +10,7 @@ window.EditableScore = (() => {
       let token;
       if(symbol==='0')token='R';
       else if(held||symbol==='—')token='~';
-      else if(Number.isFinite(midi)&&item.kind==='xml'){
+      else if(Number.isFinite(midi)&&(item.kind==='xml'||note[7]==='absolute')){
         const number=Math.round(midi),pitch=number%12,octave=Math.floor(number/12)-1;
         token=names[pitch]+octave;
       }else if(/^[1-7]$/.test(symbol))token=(oct>0?'高':oct<0?'低':'')+symbol;
@@ -30,18 +30,18 @@ window.EditableScore = (() => {
         const ni=bar.length;let valueToken=raw,closing=[];while(/[)\]]$/.test(valueToken)){closing.push(valueToken.slice(-1));valueToken=valueToken.slice(0,-1);}while(/^[([\]]/.test(valueToken)&&valueToken[0]!==']'){opened.push({from:[index,ni],type:valueToken[0]==='['?'tie':'slur'});valueToken=valueToken.slice(1);}const orn={};if(valueToken.endsWith('v')){orn.breath=true;valueToken=valueToken.slice(0,-1);}if(valueToken.startsWith('!')){orn.tongue=true;valueToken=valueToken.slice(1);}let decoration='';if(valueToken.includes('@')){const parts=valueToken.split('@');valueToken=parts[0];decoration=decodeURIComponent(parts[1]);}if(valueToken.includes('^')){const parts=valueToken.split('^');valueToken=parts[0];orn.grace=decodeURIComponent(parts[1]);}const pair=valueToken.split(/[:：]/);if(pair.length>2)throw Error('第 '+(index+1)+' 小节的音符写法有误：'+raw);
         const value=pair[0],beats=pair.length===2?Number(pair[1]):1,duration=beats*4;
         if(!Number.isFinite(beats)||duration<.5||duration>48||!Number.isInteger(duration*2))throw Error('时值以八分之一拍为单位，最短为三十二分音符（0.125 拍）。');
-        let symbol,oct=0,midi=null,mark='',held=false;
-        if(/^(R|0)$/i.test(value))symbol='0';
+        let symbol,oct=0,midi=null,mark='',held=false,absolute=false;
+        if(/^(R|0)$/i.test(value)){symbol='0';previousMidi=null;previousOct=0;}
         else if(/^(~|—|-)$/.test(value)){if(previousMidi===null)throw Error('第 '+(index+1)+' 小节的延音没有前一个音。');symbol='—';midi=previousMidi;oct=previousOct;held=true;}
         else{
           const number=/^(高|低)?([1-7])$/.exec(value);
           const pitch=/^([A-Ga-g])([#b]?)([0-8])$/.exec(value);
           if(number){symbol=number[2];oct=number[1]==='高'?1:number[1]==='低'?-1:0;midi=65+scale[Number(symbol)-1]+oct*12;}
-          else if(pitch){const key=pitch[1].toUpperCase()+pitch[2];if(!(key in pc))throw Error('暂不支持音高：'+value);symbol=String('CDEFGAB'.indexOf(pitch[1].toUpperCase())+1);mark=pitch[2];oct=Number(pitch[3])-4;midi=(Number(pitch[3])+1)*12+pc[key];}
+          else if(pitch){absolute=true;const key=pitch[1].toUpperCase()+pitch[2];if(!(key in pc))throw Error('暂不支持音高：'+value);symbol=String('CDEFGAB'.indexOf(pitch[1].toUpperCase())+1);mark=pitch[2];oct=Number(pitch[3])-4;midi=(Number(pitch[3])+1)*12+pc[key];}
           else throw Error('第 '+(index+1)+' 小节无法识别「'+value+'」。可写数字 1–7、低5、高1、F4、Bb3、R 或 ~。');
           previousMidi=midi;previousOct=oct;
         }
-        bar.push([symbol,duration,oct,decoration||mark,midi,held,orn]);for(const end of closing){const a=opened.pop();if(!a||(end===']')!==(a.type==='tie'))throw Error('连线括号不匹配。');a.to=[index,ni];if(a.type==='tie'){const from=a.from[0]===index?bar[a.from[1]]:bars[a.from[0]][a.from[1]];if(from[0]!==symbol||from[2]!==oct)throw Error('延音线 [ ] 两端必须是相同音高。');}slurs.push(a);}ticks+=duration;total++;if(total>4500)throw Error('谱子太长，请分段编辑。');
+        bar.push([symbol,duration,oct,decoration||mark,midi,held,orn,absolute?'absolute':null]);for(const end of closing){const a=opened.pop();if(!a||(end===']')!==(a.type==='tie'))throw Error('连线括号不匹配。');a.to=[index,ni];if(a.type==='tie'){const from=a.from[0]===index?bar[a.from[1]]:bars[a.from[0]][a.from[1]];if(from[0]!==symbol||from[2]!==oct)throw Error('延音线 [ ] 两端必须是相同音高。');}slurs.push(a);}ticks+=duration;total++;if(total>4500)throw Error('谱子太长，请分段编辑。');
       });
       const expected=expectedTicks&&expectedTicks.length===rows.length?expectedTicks[index]:meter*4;if(ticks!==expected)throw Error('第 '+(index+1)+' 小节共 '+(ticks/4)+' 拍，应为 '+expected/4+' 拍。');bars.push(bar);
     });
